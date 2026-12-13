@@ -630,9 +630,9 @@ function choose(n,scroll=false){
  q('.pcHero p').textContent=t(d)
  q('.pcTag span').textContent=t(g)
  const action=q('.pcApps button')
- action.innerHTML=idx===1?t('Jogar agora|Play now|Jugar ahora|今すぐプレイ|지금 플레이')+' <span aria-hidden="true">▶</span>':t('Em breve|Coming soon|Próximamente|近日公開|출시 예정')
- action.disabled=idx!==1
- action.onclick=idx===1?()=>window.open('https://pixel-studiosbr.github.io/liliprincess/','_blank','noopener,noreferrer'):null
+ action.innerHTML=(idx===1||idx===4)?t('Jogar agora|Play now|Jugar ahora|今すぐプレイ|지금 플레이')+' <span aria-hidden="true">▶</span>':t('Em breve|Coming soon|Próximamente|近日公開|출시 예정')
+ action.disabled=idx!==1&&idx!==4
+ action.onclick=(idx===1||idx===4)?()=>window.open(idx===4?'https://pixel-studiosbr.github.io/aylapuzzleadventure/':'https://pixel-studiosbr.github.io/liliprincess/','_blank','noopener,noreferrer'):null
  q('.pcCount').textContent='0'+(active+1)+' / 0'+lineup.length
  cards.forEach((el,i)=>el.setAttribute('aria-pressed',i===active))
  q('#pcViewer img').src=covers[idx];q('#pcViewer img').alt=name
