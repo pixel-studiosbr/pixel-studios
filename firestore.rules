@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function verified(uid) {
+      return owner(uid) && request.auth.token.email_verified == true;
+    }
+    function known(game) {
+      return game in ['lili','ayla-puzzle','liora','hyper-drive','star-swarm','yarn-quest','all-stars','ayla','road-striker','no-mercy'];
+    }
+    function active(uid) {
+      return verified(uid) && existsAfter(/databases/$(database)/documents/players/$(uid));
+    }
+    function shared(uid) {
+      return get(/databases/$(database)/documents/players/$(uid)).data.visible == true;
+    }
+    function profile() {
+      let p = request.resource.data;
+      return p.keys().hasOnly(['nickname','avatar','visible'])
+        && p.nickname is string && p.nickname.size() >= 2 && p.nickname.size() <= 24
+        && p.nickname.matches('^[^<>\\r\\n]{2,24}$')
+        && p.avatar in ['Ayla','Lili','Liora','Archie & Millie','Ginga','Canto','Bruma','Redemoinho','Argila','Asa','Avesso','Estio','Marulho']
+        && p.visible is bool;
+    }
+    match /players/{uid} {
+      allow get: if owner(uid) || resource.data.visible == true;
+      allow create, update: if verified(uid) && profile();
+      allow delete: if owner(uid);
+      match /collections/{game} {
+        function valid() {
+          let m = request.resource.data;
+          return m.keys().hasOnly(['bronze','silver','gold','pixel'])
+            && m.size() > 0 && m.values().hasOnly([true])
+            && (('pixel' in m) == m.keys().hasAll(['bronze','silver','gold']));
+        }
+        allow get: if known(game) && (owner(uid) || shared(uid));
+        allow create: if known(game) && active(uid) && valid();
+        allow update: if known(game) && active(uid) && valid()
+          && request.resource.data.keys().hasAll(resource.data.keys());
+        allow delete: if owner(uid);
+      }
+      match /history/{game} {
+        allow get: if owner(uid) && known(game);
+        allow create, update: if known(game) && active(uid)
+          && request.resource.data.keys().hasOnly(['lastPlayed'])
+          && request.resource.data.lastPlayed == request.time;
+        allow delete: if owner(uid);
+      }
+    }
+    // Catálogo distribuído com o SDK. Nenhuma escrita de cliente.
+    match /catalog/{game} {
+      allow get: if known(game);
+      allow write, list: if false;
+    }
+    match /{path=**} { allow read, write: if false; }
+  }
+}

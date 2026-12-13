@@ -1,0 +1,74 @@
+PIXEL STUDIOS • PIXEL ID
+Guia de instalação e validação
+
+1. Arquivos
+Salve o HTML Pixel-Studios-Pixel-ID.html como site/index.html, na pasta site que acompanha este guia. No pacote completo esse arquivo já está no lugar. O HTML contém o site, as imagens, o estilo e o código do Pixel ID. Não é necessário colar scripts nele. O SDK oficial Firebase 13.5.0 é importado do CDN do Google e requer internet. O objeto de configuração do app Web pixel-id-bd00c já foi preenchido. Analytics não foi ativado.
+
+Os arquivos pixel-id.js, pixel-id.css e pixel-sdk.js são os fontes da integração. As cópias JS e CSS do Pixel ID já estão incorporadas no HTML. Não carregue as duas versões na mesma página. Para editar os fontes use o script atualizar.py deste pacote. Preserve o HTML original como backup. O SDK é um módulo ES que pode ser copiado para cada jogo Web.
+
+2. Teste isolado, sem alterar seu Firebase
+Instale o Node.js 22 ou superior, o JDK 21 e o Python 3. No Windows abra dois terminais na pasta onde ficam firebase.json e firestore.rules. Execute um comando por terminal.
+
+npx firebase-tools emulators:start --only "auth,firestore" --project demo-pixel-id
+py -m http.server 8000 --bind 127.0.0.1 --directory site
+
+Se o comando py não existir use python ou python3. Depois que ambos iniciarem, abra:
+http://127.0.0.1:8000/?emulator=1
+
+O parâmetro emulator=1 só é aceito em 127.0.0.1 ou localhost. O projeto simulado demo-pixel-id usa Authentication em 9099 e Firestore em 8088. As mensagens simuladas de e-mail aparecem no terminal do emulador. Não use credenciais reais nesse modo. Encerrar os emuladores pode apagar os dados de teste.
+
+3. Checklist
+• Clique em Pixel ID, crie a conta de teste e abra o link de verificação. Volte e clique em Já verifiquei. Se a sessão já estiver aberta ao voltar, use o mesmo navegador e endereço.
+• Escolha um apelido de 2 a 24 caracteres e um dos 13 avatares. O perfil começa privado.
+• Torne o perfil público e copie o link. Abra em janela anônima. Confira apelido, avatar e coleções, sem o histórico ou o e-mail. Mude de volta para privado e RECARREGUE o link na janela anônima. O bloqueio vale para novas leituras. Dados já vistos pelo visitante não podem ser recolhidos.
+• Saia, solicite a redefinição de senha e entre com a senha nova. Para testar exclusão, use uma conta descartável. Confirme a senha ou o Google. A operação apaga os documentos previstos no modelo e depois o usuário Auth. Estes dois serviços não oferecem transação conjunta. Se a última parte falhar, repita a exclusão com conexão estável.
+• No modo simulado, use o exemplo do item 6 para registrar a partida. Feche e reabra o painel para atualizar. O histórico indica a última partida registrada por jogo, em ordem de data. Não armazena sessões completas, progresso ou saves.
+
+4. Validação local no projeto REAL
+Antes de usar o endereço sem emulator=1, confira o domínio em Firebase Console > Authentication > Configurações > Domínios autorizados. Adicione localhost e, na publicação, os domínios exatos do site e das PWAs. Verifique os provedores Google e E-mail/senha, o suporte de e-mail e os modelos de verificação e recuperação. Não use file://.
+
+No projeto pixel-id-bd00c, abra Firestore Database > Regras no banco (default). Confira se é o banco previsto para o Pixel ID. Copie o conteúdo completo de firestore.rules e publique manualmente. As regras negam todas as outras coleções. Se o banco for compartilhado com outro sistema, revise as regras desse sistema antes de substituir. Não use modo de teste aberto.
+
+Com o servidor Python em execução, abra:
+http://localhost:8000/
+
+Agora o endereço usa o Firebase real. O login e o cadastro podem criar contas Auth mesmo se as regras Firestore ainda estiverem fechadas. Confirme recebimento dos e-mails, login pelo Google com pop-ups permitidos, privacidade do perfil e exclusão com uma conta de teste. O link localhost só funciona na própria máquina. Use HTTPS no domínio publicado e gere o link novamente para compartilhar.
+
+5. Modelo e limites
+O documento players/{uid} guarda nickname, avatar e visible. Somente o dono verificado pode criar ou atualizar. A leitura de um perfil privado é exclusiva do titular. Não há listagem de usuários. O link ?pixel=UID usa a mesma página para todas as contas. Um link público identifica o UID e não funciona como segredo. O e-mail e a senha são geridos pelo Firebase Auth.
+players/{uid}/history/{game} guarda somente lastPlayed com o relógio do servidor e só o titular lê.
+players/{uid}/collections/{game} guarda apenas marcadores verdadeiros de medalhas. A leitura pública segue a visibilidade do perfil.
+O catálogo oficial está no código versionado do SDK. Os nomes e objetivos dos dez jogos são sugestões editoriais para validar antes de conectar cada jogo. Não é necessário popular o banco para exibir as coleções. O caminho catalog/{game} está reservado e não aceita gravação de clientes. As regras limitam os jogos e categorias e não aceitam Pixel sem as outras três. Ao adicionar jogos, mantenha os IDs do SDK, do HTML, da rotina de exclusão e da função known nas regras alinhados. Não remova IDs publicados sem migrar os dados anteriores.
+As conquistas são declaradas pelo jogo. Um usuário que modificar o cliente pode simular objetivos permitidos na própria conta. Validar resultados de partidas contra fraude exigiria um componente confiável de servidor. Não há serviço de ranking, moedas, multiplayer ou salvamento em nuvem. Só perfil, medalhas e último acesso por jogo usam o Firestore. Uma abertura da galeria consulta os dez jogos. Monitore a cota de leituras do Spark.
+
+6. Integração futura do SDK
+Copie site/pixel-sdk.js para a PWA. A conta pertence ao mesmo projeto, mas o navegador não compartilha automaticamente a sessão entre domínios. Cada jogo deve apresentar seu próprio botão de login e orientar o jogador a criar o perfil no site antes da primeira partida. Chame google() diretamente a partir de um clique. Em um lançamento nativo, integre o SDK Web somente em ambiente compatível ou use o SDK nativo do Firebase com as mesmas regras e documentos.
+
+Código de exemplo para um script type="module" do jogo:
+  import {createPixelID,catalog} from './pixel-sdk.js'
+  const id = await createPixelID()
+  // em um clique do jogador, se necessário
+  // await id.google()
+  // ou use await id.login(email, senha)
+  if (id.currentUser?.emailVerified && await id.getProfile()) {
+    await id.recordPlay('lili')
+    // Chame só quando o jogo confirmar o objetivo correspondente.
+    await id.unlock('lili','bronze')
+    console.log(await id.collection('lili'))
+  }
+
+Para simular sem jogo, abra o site em ?emulator=1, entre e crie o perfil. Execute no console do navegador, somente na origem de teste com o arquivo pixel-sdk.js ao lado do index.html:
+  const {createPixelID} = await import('./pixel-sdk.js')
+  const id = await createPixelID()
+  await id.recordPlay('lili')
+  for(const r of ['bronze','bronze','silver','gold']) {
+    await id.unlock('lili',r)
+    console.log((await id.collection('lili')).percent)
+  }
+Resultado previsto: 25, 25, 50, 100. A quarta medalha é automática. O SDK não atribui medalhas ao abrir um jogo. Em caso de erro de rede a transação deve ser repetida após reconexão.
+
+Documentação oficial
+https://firebase.google.com/docs/auth/web/manage-users
+https://firebase.google.com/docs/auth/web/google-signin
+https://firebase.google.com/docs/firestore/security/rules-fields
+https://firebase.google.com/docs/emulator-suite/connect_auth
