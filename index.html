@@ -1004,23 +1004,19 @@ const CONFIG={
   "appId": "1:327861589774:web:1d043266accfffe6f2295f",
   "measurementId": "G-GHG0QGEFT8"
 };
-const games = {
- 'ayla-puzzle':["Ayla’s Puzzle Adventure", 4, "Combine quatro blocos|Match four blocks|Combina cuatro bloques|ブロックを4個そろえる|블록 4개 맞추기", "Faça uma reação em cadeia|Start a chain reaction|Logra una reacción en cadena|連鎖を起こす|연쇄 만들기", "Complete dez rodadas|Complete ten rounds|Completa diez rondas|10ラウンドクリア|10라운드 완료", "Mestra das combinações|Match master|Maestra de las combinaciones|連鎖マスター|조합의 달인"],
- 'hyper-drive':["Road Striker: Hyper Drive", 5, "Termine uma corrida|Finish a race|Termina una carrera|レースを完走|레이스 완주", "Complete três circuitos|Complete three circuits|Completa tres circuitos|3コース完走|코스 3개 완주", "Vença uma corrida|Win a race|Gana una carrera|レースで優勝|레이스 우승", "Piloto das estrelas|Star pilot|Piloto de las estrellas|星のパイロット|별의 조종사"],
- lili:["Lili’s Adventure", 1, "Pegue um morango|Pick up a strawberry|Recoge una fresa|イチゴを取る|딸기 수집", "Conclua a primeira fase|Finish the first level|Completa el primer nivel|最初のステージをクリア|첫 스테이지 완료", "Conclua as três fases|Complete all three levels|Completa los tres niveles|3ステージクリア|세 스테이지 완료", "Rainha dos morangos|Strawberry queen|Reina de las fresas|イチゴの女王|딸기 여왕"],
- 'star-swarm':["Star Swarm", 3, "Supere a primeira onda|Survive the first wave|Supera la primera oleada|最初の波を突破|첫 웨이브 돌파", "Supere cinco ondas|Survive five waves|Supera cinco oleadas|5波突破|5웨이브 돌파", "Supere dez ondas|Survive ten waves|Supera diez oleadas|10波突破|10웨이브 돌파", "Defensor da galáxia|Galaxy defender|Defensor de la galaxia|銀河の守護者|은하 수호자"],
- liora:["Aria’s Melody: Liora Chronicles", 0, "Descubra uma nascente|Find a spring|Descubre un manantial|泉を発見|샘 발견", "Atravesse a cachoeira|Cross the waterfall|Cruza la cascada|滝を渡る|폭포 건너기", "Conclua a aventura|Complete the adventure|Completa la aventura|冒険をクリア|모험 완료", "Guardião das águas|Guardian of the waters|Guardián de las aguas|水の守護者|물의 수호자"],
- 'yarn-quest':["Archie & Millie: Yarn Quest", 2, "Encontre um novelo|Find a ball of yarn|Encuentra un ovillo|毛糸玉を発見|실뭉치 발견", "Encontre o osso dourado|Find the golden bone|Encuentra el hueso dorado|金の骨を発見|황금 뼈 발견", "Conclua a aventura|Complete the adventure|Completa la aventura|冒険をクリア|모험 완료", "Dupla imbatível|Unbeatable duo|Dúo invencible|無敵のコンビ|무적의 듀오"],
- 'all-stars':["Pixel All Stars Party", 6, "Termine uma partida|Finish a match|Termina una partida|試合を終える|한 판 완료", "Vença três minijogos|Win three minigames|Gana tres minijuegos|ミニゲームで3勝|미니게임 3승", "Vença uma partida|Win a match|Gana una partida|試合に勝つ|경기 승리", "Mestre da festa|Party master|Maestro de la fiesta|パーティーマスター|파티 마스터"],
- ayla:["Ayla’s Adventure", 4, "Conclua uma fase|Finish a level|Completa un nivel|ステージクリア|스테이지 완료", "Supere o primeiro mundo|Clear the first world|Supera el primer mundo|最初のワールドをクリア|첫 월드 완료", "Complete a campanha|Finish the campaign|Completa la campaña|全編クリア|캠페인 완료", "Grande aventureiro|Great adventurer|Gran aventurero|大冒険家|위대한 모험가"],
- 'road-striker':["Road Striker", 5, "Termine uma prova|Finish an event|Termina una prueba|イベントを完走|이벤트 완주", "Vença uma prova|Win an event|Gana una prueba|イベントで優勝|이벤트 우승", "Vença o campeonato|Win the championship|Gana el campeonato|選手権で優勝|챔피언십 우승", "Rei das estradas|King of the road|Rey de las carreteras|街道の王者|도로의 왕"],
- 'no-mercy':["No Mercy Tonight", -1, "Faça um combo|Perform a combo|Haz un combo|コンボを決める|콤보 성공", "Supere o primeiro chefe|Beat the first boss|Vence al primer jefe|最初のボスを倒す|첫 보스 처치", "Conclua a campanha|Finish the campaign|Completa la campaña|全編クリア|캠페인 완료", "Lenda das ruas|Street legend|Leyenda de las calles|街の伝説|거리의 전설"],
-};
-Object.values(games).forEach(Object.freeze);
-const catalog=Object.freeze(games);
+const sdkVersion='3.0.0'
+function summarize(game,entry,current={},old={}){
+ const {medals,legacy={}}=entry
+ const unlocked=m=>current[m.id]===true || Object.entries(legacy).some(([key,id])=>id===m.id && old[key]===true)
+ const complete=medals.every(m=>m.rank==='pixel'||unlocked(m))
+ const rows=medals.map(m=>({...m,unlocked:m.rank==='pixel'?complete:unlocked(m)}))
+ const earned=rows.filter(m=>m.unlocked).map(m=>m.id)
+ const counts=Object.fromEntries(ranks.map(r=>[r,rows.filter(m=>m.unlocked&&m.rank===r).length]))
+ return {game,entry,medals:rows,earned,counts,total:rows.length,percent:Math.floor(100*earned.length/rows.length),historic:old.pixel===true&&!legacy.pixel}
+}
 const avatars=Object.freeze(['Ayla','Lili','Liora','Archie & Millie','Ginga','Canto','Bruma','Redemoinho','Argila','Asa','Avesso','Estio','Marulho']);
 const ranks=Object.freeze(['bronze','silver','gold','pixel']);
-const ids=Object.keys(games);
+
 const fail=code=>{throw Object.assign(new Error(code),{code})};
 let boot;
 function createPixelID(){
@@ -1059,18 +1055,64 @@ async function init(){
  const user=()=>auth.currentUser||fail('auth/required');
  const verified=()=>user().emailVerified?user():fail('pixel/verify');
  const doc=(uid,...path)=>F.doc(db,'players',uid,...path);
- const check=g=>{if(!ids.includes(g))fail('pixel/game')};
  const read=async ref=>(await F.getDocFromServer(ref)).data();
  const google=new A.GoogleAuthProvider();
  google.setCustomParameters({prompt:'select_account'});
+ async function list(uid,path){
+  await connectDatabase()
+  return (await F.getDocsFromServer(F.collection(db,'players',uid,path))).docs
+ }
+ async function loadCatalog(){
+  await connectDatabase()
+  const docs=(await F.getDocsFromServer(F.collection(db,'catalog'))).docs
+  if(!docs.length)fail('pixel/catalog-empty')
+  const entries=docs.map(d=>[d.id,d.data()]).sort((a,b)=>a[1].order-b[1].order)
+  return Object.fromEntries(entries)
+ }
+ async function entryFor(game){
+  await connectDatabase()
+  const entry=await read(F.doc(db,'catalog',game))
+  if(!entry)fail('pixel/game')
+  return entry
+ }
+ async function collection(game,uid=user().uid,entry=null){
+  await connectDatabase()
+  entry??=await entryFor(game)
+  const [modern,old]=await Promise.all([read(doc(uid,'achievementsV2',game)),Object.keys(entry.legacy||{}).length?read(doc(uid,'collections',game)):undefined])
+  return summarize(game,entry,modern,old)
+ }
+ async function unlockAchievements(game,requested){
+  const uid=verified().uid, entry=await entryFor(game)
+  const ref=doc(uid,'achievementsV2',game)
+  const added=await F.runTransaction(db,async tx=>{
+   const flags=(await tx.get(ref)).data()||{}, delta=[]
+   for(const id of requested){
+    if(!entry.required.includes(id))fail('pixel/achievement')
+    if(flags[id]!==true){flags[id]=true;delta.push(id)}
+   }
+   if(entry.required.every(k=>flags[k]===true)&&!flags[entry.pixelId]){
+    flags[entry.pixelId]=true;delta.push(entry.pixelId)
+   }
+   if(delta.length)tx.set(ref,flags)
+   return delta
+  })
+  for(const id of added)window.dispatchEvent(new CustomEvent('pixel:medal',{detail:{game,id,rank:entry.medals.find(m=>m.id===id).rank}}))
+  return added
+ }
  async function deleteAccount(password){
   const u=user();
   if(u.providerData.some(x=>x.providerId==='password'))await A.reauthenticateWithCredential(u,A.EmailAuthProvider.credential(u.email,password));
   else await A.reauthenticateWithPopup(u,google);
   await connectDatabase();
-  const batch=F.writeBatch(db);
-  for(const id of ids)for(const path of ['history','collections'])batch.delete(doc(u.uid,path,id));
-  batch.delete(doc(u.uid));await batch.commit();
+  for(const path of ['history','collections','achievementsV2']){
+   const docs=await list(u.uid,path)
+   while(docs.length){
+    const batch=F.writeBatch(db)
+    docs.splice(0,400).forEach(d=>batch.delete(d.ref))
+    await batch.commit()
+   }
+  }
+  await F.deleteDoc(doc(u.uid))
   try{await A.deleteUser(u)}catch(e){e.pixelDeleted=true;throw e}
  }
  return Object.freeze({
@@ -1102,31 +1144,13 @@ async function init(){
    if(!avatars.includes(avatar)||nickname.length<2||nickname.length>24||/[<>\r\n]/.test(nickname))fail('pixel/name');
    await connectDatabase();await F.setDoc(doc(verified().uid),{nickname,avatar,visible:visible===true})
   },
-  async collection(game,uid=user().uid){
-   check(game);await connectDatabase();const flags=await read(doc(uid,'collections',game))||{};
-   const earned=ranks.filter(r=>flags[r]===true);
-   return {game,earned,percent:earned.length*25}
-  },
+  loadCatalog,collection,achievements:collection,unlockAchievements,
+  unlock:(game,id)=>unlockAchievements(game,[id]),
   async history(){
-   const uid=verified().uid;
-   await connectDatabase();const results=await Promise.all(ids.map(async game=>({game,when:(await read(doc(uid,'history',game)))?.lastPlayed?.toDate()})));
-   return results.filter(x=>x.when).sort((a,b)=>b.when-a.when)
+   return (await list(verified().uid,'history')).map(d=>({game:d.id,when:d.data().lastPlayed?.toDate()})).filter(x=>x.when).sort((a,b)=>b.when-a.when)
   },
   async recordPlay(game){
-   check(game);await connectDatabase();await F.setDoc(doc(verified().uid,'history',game),{lastPlayed:F.serverTimestamp()})
-  },
-  async unlock(game,rank){
-   check(game);if(!ranks.slice(0,3).includes(rank))fail('pixel/rank');
-   await connectDatabase();const ref=doc(verified().uid,'collections',game);
-   const awarded=await F.runTransaction(db,async tx=>{
-    const flags=(await tx.get(ref)).data()||{};
-    if(flags[rank])return [];
-    const added=[rank];flags[rank]=true;
-    if(flags.bronze&&flags.silver&&flags.gold){flags.pixel=true;added.push('pixel')}
-    tx.set(ref,flags);return added
-   })
-   for(const rank of awarded)window.dispatchEvent(new CustomEvent('pixel:medal',{detail:{game,rank}}))
-   return awarded
+   await connectDatabase();await F.setDoc(doc(verified().uid,'history',game),{lastPlayed:F.serverTimestamp()})
   }
  })
 }
@@ -1190,7 +1214,10 @@ function edit(){
  selected=profile?.avatar||'Ayla'
  screen(t(word.edit),form('edit','<label>'+t('Apelido|Nickname|Apodo|ニックネーム|닉네임')+'<input type="text" name="nickname" value="'+esc(profile?.nickname||'')+'" required minlength="2" maxlength="24"></label><b>Avatar</b><div class="idRow avatars">'+avatars.map((n,i)=>'<button type="button" aria-pressed="'+(n===selected)+'" data-face="'+i+'" aria-label="'+esc(n)+'" title="'+esc(n)+'">'+face(n)+'</button>').join('')+'</div><label><input name="visible" type="checkbox" '+(profile?.visible?'checked':'')+'> '+t(word.public)+'</label><p>'+t('Quem tiver o link poderá ver seu apelido, avatar e medalhas. O histórico e o e-mail são privados.|Link visitors see your nickname, avatar and medals. History and email stay private.|El enlace muestra apodo, avatar y medallas. El historial y el correo son privados.|公開範囲は名前、アバター、メダルのみ。履歴とメールは非公開です。|닉네임, 아바타, 메달만 공개합니다. 기록과 이메일은 비공개입니다.')+'</p>',word.save,profile?btn('back',word.cancel):'')+account())
 }
-const gameNames=Object.keys(catalog)
+let catalog=Object.create(null)
+const rarityNames={common:'Comum|Common|Común|コモン|일반',uncommon:'Incomum|Uncommon|Poco común|アンコモン|고급',rare:'Rara|Rare|Rara|レア|희귀',very_rare:'Muito rara|Very rare|Muy rara|ベリーレア|매우 희귀',ultra_rare:'Ultrarrara|Ultra rare|Ultrarrara|超レア|초희귀',legendary:'Lendária|Legendary|Legendaria|伝説|전설'}
+function coverOf(e){return typeof e.cover==='string'&&e.cover.startsWith('https://')?esc(e.cover):Number.isInteger(e.cover)&&covers[e.cover]||assets[2]}
+
 function dashboard(){
  filterIndex=0
  screen(profile.nickname,(remote?'':row(btn('edit',word.edit)+ (profile.visible?btn('link',word.link,'primary'):'')+btn('history',word.history)))+'<div class="collection"></div>'+(remote?'':account()),t(profile.visible?word.public:word.private),face(profile.avatar))
@@ -1216,37 +1243,40 @@ async function gallery(){
  const ticket=++view
  $('.collection').innerHTML='<h3>Pixel Medals</h3>'+t(word.wait)
  try{
- const items=await Promise.all(gameNames.map(g=>sdk.collection(g,uid)))
+ const entries=await sdk.loadCatalog()
+ if(ticket!==view||!D.open)return
+ catalog=entries
+ const items=await Promise.all(Object.entries(entries).map(([g,e])=>sdk.collection(g,uid,e)))
  if(ticket!==view||!D.open)return
  shelf=items
- const counts=ranks.map(r=>items.filter(x=>x.earned.includes(r)).length)
- const total=counts.reduce((a,b)=>a+b,0),max=items.length*4
+ const counts=ranks.map(r=>items.reduce((n,x)=>n+x.counts[r],0))
+ const total=counts.reduce((a,b)=>a+b,0),max=items.reduce((n,x)=>n+x.total,0)
  const level=Math.floor(total/4)+1
  const pct=total===max?100:total%4*25
  const lv=t('Nível|Level|Nivel|レベル|레벨')
- $('.collection').innerHTML='<section class="mShelf"><h3>Pixel Medals</h3><div class="mLine"><div class="mLevel"><svg viewBox="0 0 50 50" width="39" aria-hidden="true"><path fill="#ffdd60" stroke="#bc7517" stroke-width="2" d="M25 2L32 17L48 19L36 31L39 47L25 39L11 47L14 31L2 19L18 17Z"/><path fill="#361555" d="M25 14Q25 25 36 25Q25 25 25 36Q25 25 14 25Q25 25 25 14"/></svg><div><span>'+lv+' '+level+'</span> <small>'+pct+'%</small><progress aria-label="'+lv+'" max="100" value="'+pct+'"></progress></div></div><div class="mTotal"><small>'+t('Total|Total|Total|合計|합계')+'</small>'+total+'</div><div class="mCounts">'+[3,2,1,0].map(i=>'<div title="'+t(tier[i])+'" aria-label="'+t(tier[i])+' '+counts[i]+'">'+emblem(i)+'<b>'+counts[i]+'</b></div>').join('')+'</div></div><div class="mFoot"><span>'+total+' / '+max+' · '+Math.round(100*total/max)+'%</span><span>'+counts[3]+' / '+items.length+' '+t('coleções completas|sets complete|colecciones completas|コンプリート|컬렉션 완료')+'</span></div></section><div class="mTabs">'+labels.map((x,i)=>'<button data-filter="'+i+'">'+t(x)+'</button>').join('')+'</div><div class="pidGames"></div>'
+ $('.collection').innerHTML='<section class="mShelf"><h3>Pixel Medals</h3><div class="mLine"><div class="mLevel"><svg viewBox="0 0 50 50" width="39" aria-hidden="true"><path fill="#ffdd60" stroke="#bc7517" stroke-width="2" d="M25 2L32 17L48 19L36 31L39 47L25 39L11 47L14 31L2 19L18 17Z"/><path fill="#361555" d="M25 14Q25 25 36 25Q25 25 25 36Q25 25 14 25Q25 25 25 14"/></svg><div><span>'+lv+' '+level+'</span> <small>'+pct+'%</small><progress aria-label="'+lv+'" max="100" value="'+pct+'"></progress></div></div><div class="mTotal"><small>'+t('Total|Total|Total|合計|합계')+'</small>'+total+'</div><div class="mCounts">'+[3,2,1,0].map(i=>'<div title="'+t(tier[i])+'" aria-label="'+t(tier[i])+' '+counts[i]+'">'+emblem(i)+'<b>'+counts[i]+'</b></div>').join('')+'</div></div><div class="mFoot"><span>'+total+' / '+max+' · '+Math.floor(100*total/max)+'%</span><span>'+items.filter(x=>x.percent===100).length+' / '+items.length+' '+t('coleções completas|sets complete|colecciones completas|コンプリート|컬렉션 완료')+'</span></div></section><div class="mTabs">'+labels.map((x,i)=>'<button data-filter="'+i+'">'+t(x)+'</button>').join('')+'</div><div class="pidGames"></div>'
  showGames()
  }catch(e){if(ticket===view){$('.collection').innerHTML=btn('gallery',word.retry);say(error(e))}}
 }
 function showGames(){
  D.querySelectorAll('[data-filter]').forEach((b,i)=>b.setAttribute('aria-pressed',i===filterIndex))
- const list=shelf.filter(x=>!filterIndex||(filterIndex===1?x.percent>0&&x.percent<100:x.percent===100))
- $('.pidGames').innerHTML=list.map(({game:g,earned,percent})=>'<button data-game="'+g+'"><img alt="" src="'+(g==='no-mercy'?assets[2]:covers[catalog[g][1]])+'"><span>'+catalog[g][0]+'<progress max="100" value="'+percent+'"></progress><small>'+earned.length+' / 4　·　'+percent+'% '+(percent===100?'✦':'')+'</small></span></button>').join('')||'<p>'+t('Nenhuma coleção neste filtro.|No matching sets.|Sin colecciones.|該当なし|해당 컬렉션 없음')+'</p>'
+ const list=shelf.filter(x=>!filterIndex||(filterIndex===1?x.earned.length>0&&x.percent<100:x.percent===100))
+ $('.pidGames').innerHTML=list.map(({game:g,earned,percent,total,entry})=>'<button data-game="'+esc(g)+'"><img alt="" src="'+coverOf(entry)+'"><span>'+esc(t(entry.name))+'<progress max="100" value="'+percent+'"></progress><small>'+earned.length+' / '+total+'　·　'+percent+'% '+(percent===100?'✦':'')+'</small></span></button>').join('')||'<p>'+t('Nenhuma coleção neste filtro.|No matching sets.|Sin colecciones.|該当なし|해당 컬렉션 없음')+'</p>'
 }
 async function detail(game){
  const ticket=++view
- const {earned,percent}=await sdk.collection(game,uid)
+ const {earned,percent,total,medals,historic,entry}=await sdk.collection(game,uid,catalog[game])
  if(view!==ticket||!D.open)return
  D.scrollTop=0
- $('.collection').innerHTML=btn('gallery','← Pixel Medals')+'<h3>'+catalog[game][0]+'</h3><b>'+percent+'%　·　'+earned.length+' / 4</b><progress value="'+percent+'" max="100"></progress><div class="medals">'+ranks.map((r,i)=>{
- const ok=earned.includes(r)
- return '<article class="'+(ok?'won':'')+'">'+emblem(i,ok)+'<div><small>'+t(tier[i])+'</small><b>'+t(catalog[game][i+2])+'</b><small>'+t(ok?'Conquistada|Earned|Obtenida|獲得|획득':'Bloqueada|Locked|Bloqueada|未獲得|잠김')+'</small></div></article>'
- }).join('')+'</div><p>'+t('A medalha Pixel completa a coleção ao conquistar as outras três.|Earn the other three to unlock Pixel.|Consigue las otras tres para desbloquear Pixel.|3個集めるとPixelを獲得。|세 개를 모으면 Pixel을 획득합니다.')+'</p>'
+ $('.collection').innerHTML=btn('gallery','← Pixel Medals')+'<h3>'+esc(t(entry.name))+'</h3><b>'+percent+'%　·　'+earned.length+' / '+total+'</b><progress value="'+percent+'" max="100"></progress><div class="medals">'+medals.map(m=>{
+ const ok=m.unlocked,i=ranks.indexOf(m.rank)
+ return '<article class="'+(ok?'won':'')+'">'+emblem(i,ok)+'<div><small>'+t(tier[i])+' · '+esc(t(rarityNames[m.rarity]||m.rarity))+'</small><b>'+esc(t(m.name))+'</b>'+(m.description!==m.name?esc(t(m.description))+'<br>':'')+'<small>'+esc(t(m.category))+' · '+t(ok?'Conquistada|Earned|Obtenida|獲得|획득':'Bloqueada|Locked|Bloqueada|未獲得|잠김')+'</small></div></article>'
+ }).join('')+'</div>'+(historic?'<p>✦ '+t('Pixel clássica conquistada na coleção anterior|Classic Pixel earned in the previous set|Pixel clásica de la colección anterior|旧コレクションのPixel|이전 컬렉션 Pixel')+'</p>':'')
 }
 async function historyView(){
  const ticket=++view,list=await sdk.history()
  if(ticket!==view||!D.open)return
- $('.collection').innerHTML=btn('gallery','← Pixel Medals')+'<h3>'+t(word.history)+'</h3>'+(list.length?list.map(x=>'<p><b>'+catalog[x.game][0]+'</b><br>'+x.when.toLocaleString(document.documentElement.lang)+'</p>').join(''):'<p>'+t('Nenhum jogo registrado.|No games recorded.|Sin juegos registrados.|履歴はありません。|기록이 없습니다.')+'</p>')
+ $('.collection').innerHTML=btn('gallery','← Pixel Medals')+'<h3>'+t(word.history)+'</h3>'+(list.length?list.map(x=>'<p><b>'+esc(t(catalog[x.game]?.name||x.game))+'</b><br>'+x.when.toLocaleString(document.documentElement.lang)+'</p>').join(''):'<p>'+t('Nenhum jogo registrado.|No games recorded.|Sin juegos registrados.|履歴はありません。|기록이 없습니다.')+'</p>')
 }
 async function openProfile(){
  const ticket=++view
