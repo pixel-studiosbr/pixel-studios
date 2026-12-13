@@ -11,7 +11,7 @@ const CONFIG={
 const games = {
  'ayla-puzzle':["Ayla’s Puzzle Adventure", 4, "Combine quatro blocos|Match four blocks|Combina cuatro bloques|ブロックを4個そろえる|블록 4개 맞추기", "Faça uma reação em cadeia|Start a chain reaction|Logra una reacción en cadena|連鎖を起こす|연쇄 만들기", "Complete dez rodadas|Complete ten rounds|Completa diez rondas|10ラウンドクリア|10라운드 완료", "Mestra das combinações|Match master|Maestra de las combinaciones|連鎖マスター|조합의 달인"],
  'hyper-drive':["Road Striker: Hyper Drive", 5, "Termine uma corrida|Finish a race|Termina una carrera|レースを完走|레이스 완주", "Complete três circuitos|Complete three circuits|Completa tres circuitos|3コース完走|코스 3개 완주", "Vença uma corrida|Win a race|Gana una carrera|レースで優勝|레이스 우승", "Piloto das estrelas|Star pilot|Piloto de las estrellas|星のパイロット|별의 조종사"],
- lili:["Lili’s Adventure", 1, "Pegue um morango|Pick up a strawberry|Recoge una fresa|イチゴを取る|딸기 수집", "Conclua a primeira fase|Finish the first level|Completa el primer nivel|最初のステージをクリア|첫 스테이지 완료", "Conclua as três fases|Complete all three levels|Completa los tres niveles|3ステージクリア|세 스테이지 완료", "Rainha dos morangos|Strawberry queen|Reina de las fresas|イチゴの女王|딸기 여왕"],
+ lili:["Lili’s Adventure", 1, "Pegue um morango|Pick up a strawberry|Recoge una fresa|イチゴを取る|딸기 수집", "Conclua a primeira fase|Finish the first level|Completa el primer nivel|最初のステージをクリア|첫 스테이지 완료", "Conclua as fases 1, 2 e 3|Complete all three levels|Completa los tres niveles|3ステージクリア|세 스테이지 완료", "Rainha dos morangos|Strawberry queen|Reina de las fresas|イチゴの女王|딸기 여왕"],
  'star-swarm':["Star Swarm", 3, "Supere a primeira onda|Survive the first wave|Supera la primera oleada|最初の波を突破|첫 웨이브 돌파", "Supere cinco ondas|Survive five waves|Supera cinco oleadas|5波突破|5웨이브 돌파", "Supere dez ondas|Survive ten waves|Supera diez oleadas|10波突破|10웨이브 돌파", "Defensor da galáxia|Galaxy defender|Defensor de la galaxia|銀河の守護者|은하 수호자"],
  liora:["Aria’s Melody: Liora Chronicles", 0, "Descubra uma nascente|Find a spring|Descubre un manantial|泉を発見|샘 발견", "Atravesse a cachoeira|Cross the waterfall|Cruza la cascada|滝を渡る|폭포 건너기", "Conclua a aventura|Complete the adventure|Completa la aventura|冒険をクリア|모험 완료", "Guardião das águas|Guardian of the waters|Guardián de las aguas|水の守護者|물의 수호자"],
  'yarn-quest':["Archie & Millie: Yarn Quest", 2, "Encontre um novelo|Find a ball of yarn|Encuentra un ovillo|毛糸玉を発見|실뭉치 발견", "Encontre o osso dourado|Find the golden bone|Encuentra el hueso dorado|金の骨を発見|황금 뼈 발견", "Conclua a aventura|Complete the adventure|Completa la aventura|冒険をクリア|모험 완료", "Dupla imbatível|Unbeatable duo|Dúo invencible|無敵のコンビ|무적의 듀오"],
@@ -26,6 +26,212 @@ export const avatars=Object.freeze(['Ayla','Lili','Liora','Archie & Millie','Gin
 export const ranks=Object.freeze(['bronze','silver','gold','pixel']);
 const ids=Object.keys(games);
 const fail=code=>{throw Object.assign(new Error(code),{code})};
+
+// Pixel Medals 2.0: raridade editorial, não estatística de jogadores.
+export const sdkVersion='2.1.0';
+export const rarities=Object.freeze({common:'Comum',uncommon:'Incomum',rare:'Rara',very_rare:'Muito rara',ultra_rare:'Ultrarrara',legendary:'Lendária'});
+const liliMedals=Object.freeze([
+  {
+    "id": "lili_01",
+    "rank": "bronze",
+    "name": "Primeiro morango",
+    "description": "Colete um morango",
+    "rarity": "common"
+  },
+  {
+    "id": "lili_02",
+    "rank": "bronze",
+    "name": "Primeiros passos",
+    "description": "Colete 10 morangos no total",
+    "rarity": "common"
+  },
+  {
+    "id": "lili_03",
+    "rank": "bronze",
+    "name": "Saltitante",
+    "description": "Realize 50 saltos válidos",
+    "rarity": "common"
+  },
+  {
+    "id": "lili_04",
+    "rank": "bronze",
+    "name": "Exploradora",
+    "description": "Conclua a fase 1",
+    "rarity": "common"
+  },
+  {
+    "id": "lili_05",
+    "rank": "bronze",
+    "name": "Mais morangos",
+    "description": "Colete 25 morangos no total",
+    "rarity": "common"
+  },
+  {
+    "id": "lili_06",
+    "rank": "bronze",
+    "name": "Persistente",
+    "description": "Conclua 3 fases no total",
+    "rarity": "common"
+  },
+  {
+    "id": "lili_07",
+    "rank": "bronze",
+    "name": "Aventureira",
+    "description": "Conclua a fase 2",
+    "rarity": "uncommon"
+  },
+  {
+    "id": "lili_08",
+    "rank": "bronze",
+    "name": "Cestinha cheia",
+    "description": "Colete 50 morangos no total",
+    "rarity": "uncommon"
+  },
+  {
+    "id": "lili_09",
+    "rank": "bronze",
+    "name": "Pulo perfeito",
+    "description": "Conclua uma fase sem morrer",
+    "rarity": "uncommon"
+  },
+  {
+    "id": "lili_10",
+    "rank": "bronze",
+    "name": "De novo!",
+    "description": "Conclua 5 fases no total",
+    "rarity": "uncommon"
+  },
+  {
+    "id": "lili_11",
+    "rank": "bronze",
+    "name": "Colecionadora",
+    "description": "Colete 100 morangos no total",
+    "rarity": "uncommon"
+  },
+  {
+    "id": "lili_12",
+    "rank": "bronze",
+    "name": "Passos de princesa",
+    "description": "Realize 250 saltos válidos",
+    "rarity": "uncommon"
+  },
+  {
+    "id": "lili_13",
+    "rank": "silver",
+    "name": "Três desafios",
+    "description": "Conclua as fases 1, 2 e 3",
+    "rarity": "uncommon"
+  },
+  {
+    "id": "lili_14",
+    "rank": "silver",
+    "name": "Sem tropeços",
+    "description": "Conclua duas fases seguidas sem morrer",
+    "rarity": "rare"
+  },
+  {
+    "id": "lili_15",
+    "rank": "silver",
+    "name": "Doce aventura",
+    "description": "Colete 200 morangos no total",
+    "rarity": "rare"
+  },
+  {
+    "id": "lili_16",
+    "rank": "silver",
+    "name": "Maratonista",
+    "description": "Conclua 10 fases no total",
+    "rarity": "rare"
+  },
+  {
+    "id": "lili_17",
+    "rank": "silver",
+    "name": "Nas alturas",
+    "description": "Realize 500 saltos válidos",
+    "rarity": "rare"
+  },
+  {
+    "id": "lili_18",
+    "rank": "silver",
+    "name": "Cesta dourada",
+    "description": "Colete 350 morangos no total",
+    "rarity": "rare"
+  },
+  {
+    "id": "lili_19",
+    "rank": "silver",
+    "name": "Ritmo perfeito",
+    "description": "Conclua 3 fases seguidas sem morrer",
+    "rarity": "very_rare"
+  },
+  {
+    "id": "lili_20",
+    "rank": "silver",
+    "name": "Veterana",
+    "description": "Conclua 20 fases no total",
+    "rarity": "very_rare"
+  },
+  {
+    "id": "lili_21",
+    "rank": "gold",
+    "name": "Rainha da colheita",
+    "description": "Colete 500 morangos no total",
+    "rarity": "very_rare"
+  },
+  {
+    "id": "lili_22",
+    "rank": "gold",
+    "name": "Princesa incansável",
+    "description": "Conclua 50 fases no total",
+    "rarity": "very_rare"
+  },
+  {
+    "id": "lili_23",
+    "rank": "gold",
+    "name": "Mestre dos saltos",
+    "description": "Realize 1000 saltos válidos",
+    "rarity": "ultra_rare"
+  },
+  {
+    "id": "lili_24",
+    "rank": "gold",
+    "name": "Invencível",
+    "description": "Conclua 5 fases seguidas sem morrer",
+    "rarity": "ultra_rare"
+  },
+  {
+    "id": "lili_25",
+    "rank": "pixel",
+    "name": "Rainha dos morangos",
+    "description": "Desbloqueie as outras 24 conquistas",
+    "rarity": "legendary"
+  }
+].map(Object.freeze));
+export const achievementCatalog=Object.freeze(Object.fromEntries(Object.keys(games).map(g=>[g,g==='lili'?liliMedals:Object.freeze(ranks.map((rank,i)=>Object.freeze({id:rank,rank,name:games[g][i+2].split('|')[0],description:games[g][i+2].split('|')[0],rarity:['common','rare','very_rare','legendary'][i]})))])));
+export function getAchievements(game){return Object.hasOwn(achievementCatalog,game)?achievementCatalog[game]:fail('pixel/game')}
+export function resolveAchievements(game,flags={}){
+ const medals=getAchievements(game);
+ const earned=medals.filter(m=>m.rank!=='pixel'&&flags[m.id]===true);
+ const complete=earned.length===medals.length-1;
+ return medals.map(m=>({...m,unlocked:m.rank==='pixel'?complete:flags[m.id]===true}));
+}
+
+// Pure planner: usable in automated tests, no network required.
+export function planUnlocks(game,flags,requested){
+ const medals=getAchievements(game), next={...flags}, added=[];
+ for(const id of new Set(requested)){
+  if(!medals.some(m=>m.id===id&&m.rank!=='pixel'))fail('pixel/achievement');
+  if(next[id]!==true){next[id]=true;added.push(id)}
+ }
+ const pixel=medals.find(m=>m.rank==='pixel');
+ if(medals.filter(m=>m.rank!=='pixel').every(m=>next[m.id]===true)&&next[pixel.id]!==true){next[pixel.id]=true;added.push(pixel.id)}
+ return {next,added};
+}
+export function summarizeAchievements(game,flags={}){
+ const medals=resolveAchievements(game,flags), earned=medals.filter(m=>m.unlocked).map(m=>m.id);
+ return {game,earned,medals,total:medals.length,percent:Math.floor(earned.length*100/medals.length),counts:Object.fromEntries(ranks.map(r=>[r,medals.filter(m=>m.rank===r&&m.unlocked).length]))};
+}
+
 let boot;
 export function createPixelID(){
  return boot??=init().catch(e=>{boot=null;throw e})
@@ -74,10 +280,35 @@ async function init(){
   await connectDatabase();
   const batch=F.writeBatch(db);
   for(const id of ids)for(const path of ['history','collections'])batch.delete(doc(u.uid,path,id));
+  batch.delete(doc(u.uid,'achievementsV2','lili'));
   batch.delete(doc(u.uid));await batch.commit();
   try{await A.deleteUser(u)}catch(e){e.pixelDeleted=true;throw e}
  }
+ async function readMedals(game,uid){
+  check(game);await connectDatabase();
+  const flags=await read(doc(uid,game==='lili'?'achievementsV2':'collections',game))||{};
+  return summarizeAchievements(game,flags);
+ }
+ async function unlockAchievements(game,requested){
+  check(game);const medals=getAchievements(game);
+  if(!Array.isArray(requested)||requested.length>medals.length)fail('pixel/achievement');
+  const unique=[...new Set(requested)];
+  if(unique.some(id=>!medals.some(m=>m.id===id&&m.rank!=='pixel')))fail('pixel/achievement');
+  const uid=verified().uid;
+  await connectDatabase();if(auth.currentUser?.uid!==uid)fail('auth/user-mismatch');
+  const ref=doc(uid,game==='lili'?'achievementsV2':'collections',game);
+  return F.runTransaction(db,async tx=>{
+   if(auth.currentUser?.uid!==uid)fail('auth/user-mismatch');
+   const flags=(await tx.get(ref)).data()||{};
+   const {next,added}=planUnlocks(game,flags,unique);
+   if(added.length)tx.set(ref,next);
+   return added;
+  });
+ }
+ const unlockAchievement=(game,id)=>unlockAchievements(game,[id]);
  return Object.freeze({
+  getAchievements, unlockAchievement, unlockAchievements,
+  async achievements(game,uid=user().uid){return readMedals(game,uid)},
   get currentUser(){return auth.currentUser},
   observe:fn=>A.onAuthStateChanged(auth,fn),
   login:(email,password)=>A.signInWithEmailAndPassword(auth,email.trim(),password),
@@ -107,7 +338,7 @@ async function init(){
    await connectDatabase();await F.setDoc(doc(verified().uid),{nickname,avatar,visible:visible===true})
   },
   async collection(game,uid=user().uid){
-   check(game);await connectDatabase();const flags=await read(doc(uid,'collections',game))||{};
+   check(game);await connectDatabase();if(game==='lili')return readMedals(game,uid);const flags=await read(doc(uid,'collections',game))||{};
    const earned=ranks.filter(r=>flags[r]===true);
    return {game,earned,percent:earned.length*25}
   },
@@ -120,7 +351,7 @@ async function init(){
    check(game);await connectDatabase();await F.setDoc(doc(verified().uid,'history',game),{lastPlayed:F.serverTimestamp()})
   },
   async unlock(game,rank){
-   check(game);if(!ranks.slice(0,3).includes(rank))fail('pixel/rank');
+   check(game);if(game==='lili')fail('pixel/use-unlockAchievement');if(!ranks.slice(0,3).includes(rank))fail('pixel/rank');
    await connectDatabase();const ref=doc(verified().uid,'collections',game);
    return F.runTransaction(db,async tx=>{
     const flags=(await tx.get(ref)).data()||{};
