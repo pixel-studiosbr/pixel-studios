@@ -1,0 +1,74 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function verified(uid) {
+      return owner(uid) && request.auth.token.email_verified == true;
+    }
+    function known(game) {
+      return exists(/databases/$(database)/documents/catalog/$(game));
+    }
+    function active(uid) {
+      return verified(uid) && existsAfter(/databases/$(database)/documents/players/$(uid));
+    }
+    function shared(uid) {
+      return get(/databases/$(database)/documents/players/$(uid)).data.visible == true;
+    }
+    function profile() {
+      let p = request.resource.data;
+      return p.keys().hasOnly(['nickname','avatar','visible'])
+        && p.nickname is string && p.nickname.size() >= 2 && p.nickname.size() <= 24
+        && p.nickname.matches('^[^<>\\r\\n]{2,24}$')
+        && p.avatar in ['Ayla','Lili','Liora','Archie & Millie','Ginga','Canto','Bruma','Redemoinho','Argila','Asa','Avesso','Estio','Marulho']
+        && p.visible is bool;
+    }
+    match /players/{uid} {
+      allow get: if owner(uid) || resource.data.visible == true;
+      allow create, update: if verified(uid) && profile();
+      allow delete: if owner(uid);
+      match /achievementsV2/{game} {
+        function validV2() {
+          let c = get(/databases/$(database)/documents/catalog/$(game)).data;
+          let d = request.resource.data;
+          return d.size() > 0 && d.keys().hasOnly(c.required.concat([c.pixelId]))
+            && d.values().hasOnly([true])
+            && ((c.pixelId in d) == d.keys().hasAll(c.required));
+        }
+        allow get: if owner(uid) || shared(uid);
+        allow list, delete: if owner(uid);
+        allow create: if active(uid) && known(game) && validV2();
+        allow update: if active(uid) && known(game) && validV2()
+          && request.resource.data.keys().hasAll(resource.data.keys());
+      }
+      match /collections/{game} {
+        allow list: if owner(uid);
+        function valid() {
+          let m = request.resource.data;
+          return get(/databases/$(database)/documents/catalog/$(game)).data.legacy.size() > 0
+            && m.keys().hasOnly(['bronze','silver','gold','pixel'])
+            && m.size() > 0 && m.values().hasOnly([true])
+            && (('pixel' in m) == m.keys().hasAll(['bronze','silver','gold']));
+        }
+        allow get: if known(game) && (owner(uid) || shared(uid));
+        allow create: if known(game) && active(uid) && valid();
+        allow update: if known(game) && active(uid) && valid()
+          && request.resource.data.keys().hasAll(resource.data.keys());
+        allow delete: if owner(uid);
+      }
+      match /history/{game} {
+        allow get, list: if owner(uid);
+        allow create, update: if known(game) && active(uid)
+          && request.resource.data.keys().hasOnly(['lastPlayed'])
+          && request.resource.data.lastPlayed == request.time;
+        allow delete: if owner(uid);
+      }
+    }
+    match /catalog/{game} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /{path=**} { allow read, write: if false; }
+  }
+}
