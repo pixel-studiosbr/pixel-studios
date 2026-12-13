@@ -23,6 +23,15 @@ function screen(title,body='',sub='',avatar=''){
 }
 function say(text){const el=$('.notice');if(el){el.textContent=t(text);D.scrollTop=0}}
 function error(e){
+ const reason=t(explain(e))
+ return reason+(e.code?' ['+e.code+']':'')
+}
+function explain(e){
+ if(e.pixelDeleted)return 'Dados apagados. Repita a exclusão para remover o login.|Data deleted. Retry login removal.|Datos borrados. Repite la eliminación.|ログインの削除を再試行してください。|계정 삭제를 다시 시도하세요.'
+ if(e.code==='auth/too-many-requests')return 'Muitas tentativas. Aguarde antes de reenviar.|Too many attempts. Wait before retrying.|Demasiados intentos. Espera antes de reenviar.|時間をおいて再試行してください。|잠시 후 다시 시도하세요.'
+ if(e.code==='auth/quota-exceeded')return 'A cota de envio do Firebase foi atingida.|Firebase quota reached.|Cuota de Firebase agotada.|送信上限に達しました。|전송 한도 초과.'
+ if(e.code==='auth/network-request-failed')return 'Falha na conexão. Confira sua rede.|Network error.|Error de red.|接続エラー。|네트워크 오류.'
+
  const c=e.code||''
  if(c==='permission-denied')return remote?word.missing:'Sem permissão. Confira a verificação de e-mail e as regras publicadas.|Access denied. Check email verification and published rules.|Acceso denegado. Comprueba verificación y reglas.|メール認証とルールをご確認ください。|이메일 인증과 규칙을 확인하세요.'
  if(c==='pixel/name')return 'Use de 2 a 24 caracteres, sem < ou >.|Use 2–24 characters without < or >.|Usa 2–24 caracteres sin < o >.|2～24文字で入力してください。|2~24자로 입력하세요.'
@@ -31,7 +40,7 @@ function error(e){
  if(c.includes('weak-password')||c.includes('password-does'))return 'Use uma senha mais forte.|Use a stronger password.|Usa una contraseña más segura.|より強いパスワードを使用してください。|더 강력한 암호를 사용하세요.'
  if(c.includes('email-already'))return 'Tente entrar ou recuperar sua senha.|Sign in or reset your password.|Inicia sesión o recupera tu clave.|ログインまたは再設定してください。|로그인 또는 비밀번호 재설정.'
  if(/credential|wrong-password|user-not-found|invalid-email/.test(c))return 'Confira seu e-mail e senha.|Check your email and password.|Comprueba tu correo y contraseña.|メールとパスワードをご確認ください。|이메일과 비밀번호를 확인하세요.'
- return t('Não foi possível concluir. Confira a conexão e tente novamente.|Check your connection and try again.|Comprueba la conexión e inténtalo de nuevo.|接続を確認してください。|연결을 확인하세요.')+' '+c
+ return t('Não foi possível concluir. Confira a conexão e tente novamente.|Check your connection and try again.|Comprueba la conexión e inténtalo de nuevo.|接続を確認してください。|연결을 확인하세요.')
 }
 const row=s=>'<div class="idRow">'+s+'</div>'
 const form=(id,html,label,more='')=>'<form data-form="'+id+'">'+html+row('<button type="submit" class="primary">'+t(label)+'</button>'+more)+'</form>'
@@ -41,8 +50,9 @@ function login(type='login'){
  const reset=type==='reset',reg=type==='register'
  screen(t(word[type]),(reset?'':btn('google',word.google,'google'))+form(type,'<label>E-mail<input name="email" type="email" autocomplete="email" required></label>'+(reset?'':password(reg)),reset?'Enviar link|Send link|Enviar enlace|リンクを送信|링크 전송':word[type],reg||reset?btn('login',word.cancel):btn('register',word.register))+(reg||reset?'':'<div class="footID">'+btn('reset',word.reset)+'</div>'))
 }
+const accepted='Firebase aceitou a solicitação de envio. Confira também Spam e Lixo eletrônico.|Firebase accepted the request. Check spam too.|Firebase aceptó la solicitud. Revisa el correo no deseado.|送信リクエストを受け付けました。迷惑メールも確認してください。|발송 요청이 접수되었습니다. 스팸함도 확인하세요.'
 function verification(){
- screen(t('Verifique seu e-mail|Verify your email|Verifica tu correo|メール認証|이메일 인증'),'<p>'+esc(sdk.currentUser.email)+'</p><p>'+t('Abra o link recebido e confirme abaixo.|Open the email link, then confirm below.|Abre el enlace y confirma aquí.|メールのリンクを開いて確認してください。|메일의 링크를 연 후 확인하세요.')+'</p>'+row(btn('verify','Já verifiquei|I verified|Ya verifiqué|確認しました|인증 완료','primary')+btn('resend','Reenviar|Resend|Reenviar|再送信|재전송'))+account())
+ screen(t('Verifique seu e-mail|Verify your email|Verifica tu correo|メール認証|이메일 인증'),'<p>'+esc(sdk.currentUser.email)+'</p><p>'+t('Abra o link recebido e confirme abaixo.|Open the email link, then confirm below.|Abre el enlace y confirma aquí.|メールのリンクを開いて確認してください。|메일의 링크를 연 후 확인하세요.')+'</p>'+row(btn('verify','Já confirmei meu e-mail|I confirmed my email|Ya verifiqué|確認しました|인증 완료','primary')+btn('resend','Reenviar e-mail de verificação|Resend verification email|Reenviar correo de verificación|確認メールを再送信|인증 메일 재전송'))+account())
 }
 function edit(){
  selected=profile?.avatar||'Ayla'
@@ -118,8 +128,27 @@ async function act(action,f){
  await sdk.reset(f.email);login()
  return say('Se o e-mail estiver cadastrado, verifique sua caixa de entrada.|Check your inbox if registered.|Si tienes cuenta, revisa tu correo.|登録済みの場合はメールをご確認ください。|가입한 이메일을 확인하세요.')
  }
- await sdk[action](f.email,f.password);break
- case 'resend':await sdk.resend();return say('E-mail enviado.|Email sent.|Correo enviado.|送信しました。|이메일을 보냈습니다.')
+ if(action==='register'){
+  try{await sdk.register(f.email,f.password)}
+  catch(e){
+   if(!D.open)return
+   if(e.pixelAccountCreated){
+    verification()
+    return say(t('Conta criada. Não foi possível confirmar o envio. |Account created. Sending could not be confirmed. |Cuenta creada. Envío sin confirmar. |登録済み。送信未確認。|계정 생성됨. 전송 미확인. ')+error(e))
+   }
+   if(e.code==='auth/email-already-in-use'){
+    login();$('input[name=email]').value=f.email
+    return say(t('Entre com sua senha para reenviar a verificação. |Sign in to resend verification. |Inicia sesión para reenviar el correo. |再送にはログインしてください。|로그인하여 재전송하세요. ')+error(e))
+   }
+   throw e
+  }
+  if(D.open){verification();say(accepted)}
+  return
+ }
+ await sdk.login(f.email,f.password);break
+ case 'resend':
+  if(await sdk.resend())return say(accepted)
+  break
  case 'verify':if(!await sdk.refresh())return say('Verificação ainda pendente.|Not verified yet.|Verificación pendiente.|未確認です。|인증 대기 중입니다.');break
  case 'google':await sdk.google();break
  case 'history':return historyView()

@@ -2,7 +2,10 @@ PIXEL STUDIOS • PIXEL ID
 Guia de instalação e validação
 
 1. Arquivos
-Salve o HTML Pixel-Studios-Pixel-ID.html como site/index.html, na pasta site que acompanha este guia. No pacote completo esse arquivo já está no lugar. O HTML contém o site, as imagens, o estilo e o código do Pixel ID. Não é necessário colar scripts nele. O SDK oficial Firebase 13.5.0 é importado do CDN do Google e requer internet. O objeto de configuração do app Web pixel-id-bd00c já foi preenchido. Analytics não foi ativado.
+Para publicar no GitHub Pages, substitua o index.html na raiz da pasta publicada pelo site/index.html do pacote. Preserve os outros arquivos do repositório. Aguarde a implantação e recarregue com Ctrl+F5. Para o site basta o HTML. Não publique o pacote inteiro na raiz.
+
+Se a conta já existe, entre com e-mail e senha e clique em Reenviar e-mail de verificação. Abra o link mais recente e volte à mesma sessão. Clique em Já confirmei meu e-mail. Para um perfil novo, escolha apelido e avatar e salve. A mensagem de aceite indica que o Firebase recebeu o pedido. Se o e-mail demorar, consulte o spam. Em caso de erro, anote o código exibido. Para auth/too-many-requests, aguarde antes de tentar de novo. Para permission-denied ao salvar, confira as regras publicadas. Nunca envie senhas, tokens ou links de verificação a terceiros.
+ No pacote completo esse arquivo já está no lugar. O HTML contém o site, as imagens, o estilo e o código do Pixel ID. Não é necessário colar scripts nele. O SDK oficial Firebase 13.5.0 é importado do CDN do Google e requer internet. O objeto de configuração do app Web pixel-id-bd00c já foi preenchido. Analytics não foi ativado.
 
 Os arquivos pixel-id.js, pixel-id.css e pixel-sdk.js são os fontes da integração. As cópias JS e CSS do Pixel ID já estão incorporadas no HTML. Não carregue as duas versões na mesma página. Para editar os fontes use o script atualizar.py deste pacote. Preserve o HTML original como backup. O SDK é um módulo ES que pode ser copiado para cada jogo Web.
 
@@ -18,7 +21,7 @@ http://127.0.0.1:8000/?emulator=1
 O parâmetro emulator=1 só é aceito em 127.0.0.1 ou localhost. O projeto simulado demo-pixel-id usa Authentication em 9099 e Firestore em 8088. As mensagens simuladas de e-mail aparecem no terminal do emulador. Não use credenciais reais nesse modo. Encerrar os emuladores pode apagar os dados de teste.
 
 3. Checklist
-• Clique em Pixel ID, crie a conta de teste e abra o link de verificação. Volte e clique em Já verifiquei. Se a sessão já estiver aberta ao voltar, use o mesmo navegador e endereço.
+• Clique em Pixel ID, crie a conta de teste e abra o link de verificação. Volte e clique em Já confirmei meu e-mail. Se a sessão já estiver aberta ao voltar, use o mesmo navegador e endereço.
 • Escolha um apelido de 2 a 24 caracteres e um dos 13 avatares. O perfil começa privado.
 • Torne o perfil público e copie o link. Abra em janela anônima. Confira apelido, avatar e coleções, sem o histórico ou o e-mail. Mude de volta para privado e RECARREGUE o link na janela anônima. O bloqueio vale para novas leituras. Dados já vistos pelo visitante não podem ser recolhidos.
 • Saia, solicite a redefinição de senha e entre com a senha nova. Para testar exclusão, use uma conta descartável. Confirme a senha ou o Google. A operação apaga os documentos previstos no modelo e depois o usuário Auth. Estes dois serviços não oferecem transação conjunta. Se a última parte falhar, repita a exclusão com conexão estável.

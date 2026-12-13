@@ -32,15 +32,33 @@ export function createPixelID(){
 }
 async function init(){
  const root='https://www.gstatic.com/firebasejs/13.5.0/';
- const [app,A,F]=await Promise.all(['app','auth','firestore'].map(m=>import(root+'firebase-'+m+'.js')));
+ const [app,A]=await Promise.all(['app','auth'].map(m=>import(root+'firebase-'+m+'.js')));
  const demo=['localhost','127.0.0.1'].includes(location.hostname)&&new URLSearchParams(location.search).get('emulator')==='1';
  const client=app.initializeApp(demo?{apiKey:'demo-key',projectId:'demo-pixel-id',appId:'1:123:web:demo',authDomain:'localhost'}:CONFIG,demo?'pixel-test':'pixel-id');
- const auth=A.getAuth(client),db=F.getFirestore(client);
- if(demo){
-  A.connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});
-  F.connectFirestoreEmulator(db,'127.0.0.1',8088)
+ const auth=A.getAuth(client);
+ if(demo)A.connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});
+ auth.languageCode='pt-BR';
+ let F,db,loading;
+ async function connectDatabase(){
+  if(db)return;
+  loading??=import(root+'firebase-firestore.js').then(mod=>{
+   F=mod;
+   const store=F.getFirestore(client);
+   if(demo)F.connectFirestoreEmulator(store,'127.0.0.1',8088);
+   db=store;
+  }).catch(e=>{loading=null;throw e});
+  return loading
  }
- auth.languageCode=document.documentElement.lang||'pt-BR';
+ async function refresh(){
+  const u=user();
+  await A.reload(u);
+  if(!u.emailVerified)return false;
+  await u.getIdToken(true);
+  const token=await u.getIdTokenResult();
+  if(auth.currentUser?.uid!==u.uid)fail('auth/user-mismatch');
+  if(token.claims.email_verified!==true)fail('pixel/verify');
+  return true
+ }
  await auth.authStateReady();
  const user=()=>auth.currentUser||fail('auth/required');
  const verified=()=>user().emailVerified?user():fail('pixel/verify');
@@ -53,10 +71,11 @@ async function init(){
   const u=user();
   if(u.providerData.some(x=>x.providerId==='password'))await A.reauthenticateWithCredential(u,A.EmailAuthProvider.credential(u.email,password));
   else await A.reauthenticateWithPopup(u,google);
+  await connectDatabase();
   const batch=F.writeBatch(db);
   for(const id of ids)for(const path of ['history','collections'])batch.delete(doc(u.uid,path,id));
   batch.delete(doc(u.uid));await batch.commit();
-  try{await A.deleteUser(u)}catch{fail('pixel/delete-retry')}
+  try{await A.deleteUser(u)}catch(e){e.pixelDeleted=true;throw e}
  }
  return Object.freeze({
   get currentUser(){return auth.currentUser},
@@ -65,34 +84,44 @@ async function init(){
   google:()=>A.signInWithPopup(auth,google),
   async register(email,password){
    const {user:u}=await A.createUserWithEmailAndPassword(auth,email.trim(),password);
-   await A.sendEmailVerification(u)
+   auth.languageCode='pt-BR';
+   try{await A.sendEmailVerification(u)}
+   catch(error){error.pixelAccountCreated=true;throw error}
+   return u
   },
-  resend:()=>A.sendEmailVerification(user()),
-  async refresh(){const u=user();await A.reload(u);await u.getIdToken(true);return u.emailVerified},
+  async resend(){
+   const u=user();
+   if(await refresh())return false;
+   if(auth.currentUser?.uid!==u.uid)fail('auth/user-mismatch');
+   auth.languageCode='pt-BR';
+   await A.sendEmailVerification(u);
+   return true
+  },
+  refresh,
   reset:email=>A.sendPasswordResetEmail(auth,email.trim()),
   logout:()=>A.signOut(auth),deleteAccount,
-  getProfile:(uid=user().uid)=>read(doc(uid)),
+  async getProfile(uid=user().uid){await connectDatabase();return read(doc(uid))},
   async saveProfile({nickname,avatar,visible}){
    nickname=nickname.trim();
    if(!avatars.includes(avatar)||nickname.length<2||nickname.length>24||/[<>\r\n]/.test(nickname))fail('pixel/name');
-   await F.setDoc(doc(verified().uid),{nickname,avatar,visible:visible===true})
+   await connectDatabase();await F.setDoc(doc(verified().uid),{nickname,avatar,visible:visible===true})
   },
   async collection(game,uid=user().uid){
-   check(game);const flags=await read(doc(uid,'collections',game))||{};
+   check(game);await connectDatabase();const flags=await read(doc(uid,'collections',game))||{};
    const earned=ranks.filter(r=>flags[r]===true);
    return {game,earned,percent:earned.length*25}
   },
   async history(){
    const uid=verified().uid;
-   const results=await Promise.all(ids.map(async game=>({game,when:(await read(doc(uid,'history',game)))?.lastPlayed?.toDate()})));
+   await connectDatabase();const results=await Promise.all(ids.map(async game=>({game,when:(await read(doc(uid,'history',game)))?.lastPlayed?.toDate()})));
    return results.filter(x=>x.when).sort((a,b)=>b.when-a.when)
   },
   async recordPlay(game){
-   check(game);await F.setDoc(doc(verified().uid,'history',game),{lastPlayed:F.serverTimestamp()})
+   check(game);await connectDatabase();await F.setDoc(doc(verified().uid,'history',game),{lastPlayed:F.serverTimestamp()})
   },
   async unlock(game,rank){
    check(game);if(!ranks.slice(0,3).includes(rank))fail('pixel/rank');
-   const ref=doc(verified().uid,'collections',game);
+   await connectDatabase();const ref=doc(verified().uid,'collections',game);
    return F.runTransaction(db,async tx=>{
     const flags=(await tx.get(ref)).data()||{};
     if(flags[rank])return [];

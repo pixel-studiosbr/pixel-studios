@@ -1,40 +1,10 @@
-PIXEL ID • Relatório de validação
-Ambiente: Chromium automatizado, Firebase Web 13.5.0 com arquivos do CDN servidos localmente durante o teste, Auth Emulator do firebase-tools 13.35.1 e Firestore Emulator 1.19.8. Projeto isolado demo-pixel-id. Os testes não alteraram o projeto de produção.
+Pixel ID • Validação antes da publicação
 
-Fluxos executados
-• Cadastro por e-mail e senha, geração do código de verificação, aplicação do código pela API local do emulador e atualização do token.
-• Perfil com apelido, seleção do avatar Ginga, perfil público aberto via URL em sessão anônima e bloqueio após trocar para privado e recarregar.
-• SDK JavaScript separado, registro da última partida de Lili, consulta de histórico, bronze duas vezes, prata e ouro. Percentuais obtidos: 25, 25, 50 e 100. Pixel automática. Nenhum jogo foi incorporado ao HTML.
-• Logout, geração do código de recuperação, alteração da senha na API do emulador, login com a nova senha e exclusão com reautenticação. Confirmada ausência dos documentos de perfil, histórico e coleção da Lili após exclusão.
-• Inspeção de tela em 1366 e 375 px. Sem largura excedente no painel a 375 px. Abertura do formulário nos cinco idiomas.
-• Comparação do resultado do atualizar.py com o HTML entregue, sem diferença de conteúdo.
+Os dois módulos JavaScript passaram na verificação de sintaxe do Node.js. A reconstrução com atualizar.py gerou o mesmo HTML byte a byte.
+Em teste isolado com respostas simuladas, o SDK solicitou a verificação em pt-BR depois da criação, preservou o erro de envio, reenviou para a sessão existente e forçou a renovação do token após a confirmação. O SDK evitou outro envio para o usuário já confirmado.
 
-Regras testadas com duas identidades e acesso anônimo. HTTP 403 indica bloqueio esperado. HTTP 200 indica autorização esperada.
-unverified 403
-owner 200
-private 403
-anonymous 403
-foreign_write 403
-foreign_delete 403
-extra_field 403
-enumeration 403
-catalog 403
-public_update 200
-public_read 200
-history_private 403
-pixel_alone 403
-other_award 403
-unknown_game 403
-valid_award 200
-regression 403
-default_deny 403
-RULES OK
-DONE
+A validação em produção depende da implantação do index.html e das regras. Teste a chegada da mensagem, o idioma do modelo, a abertura do link mais recente e o login Google no domínio publicado. O aceite da solicitação pelo Firebase não garante a entrega na caixa de entrada.
 
-Google
-• O primeiro teste da janela falhou porque o navegador isolado não carregava os scripts externos de apis.google.com. Com os scripts oficiais carregados pelo ambiente de teste, a janela abriu e uma conta Google simulada chegou à tela de edição do perfil.
+Teste no Chromium com Firebase Authentication e Firestore emulados e o SDK Web 13.5.0. Simulamos a recusa de envio por excesso de tentativas no cadastro e no reenvio. A sessão permaneceu ativa e o código auth/too-many-requests ficou visível. A tentativa de cadastro duplicado direcionou para o login. Após entrar na conta existente, verificamos o aviso de confirmação pendente, o reenvio aceito e a mensagem em tela de 375 px. Os três pedidos de verificação usaram pt-BR antes do carregamento do módulo do Firestore.
 
-Pendências no ambiente do proprietário
-• Publicar manualmente as regras, configurar os domínios e validar Google real, entrega e abertura de e-mails reais, reautenticação Google para exclusão e persistência entre dispositivos.
-• Validar o compartilhamento pelo botão de copiar no navegador de destino. O teste automatizado navegou pelo endereço do perfil diretamente.
-• Testar em dispositivos físicos e nas PWAs quando forem integradas. O histórico e as conquistas foram testados com chamadas do SDK em localhost. Não houve partida real nem teste de carga.
+A primeira leitura do Firestore emulado excedeu o tempo limite. Repetimos o fluxo com um novo cadastro aceito. Aplicamos o código do emulador, clicamos em Já confirmei meu e-mail e salvamos o perfil com apelido, avatar e visibilidade. O painel abriu com as regras do pacote. Testamos histórico e a coleção de Lili, com progresso de 25%, 25% ao repetir bronze, 50% e 100%.
