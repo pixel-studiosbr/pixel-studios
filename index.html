@@ -655,10 +655,10 @@ function choose(n,scroll=false){
  q('.pcHero p').textContent=t(d)
  q('.pcTag span').textContent=t(g)
  const action=q('.pcApps button')
- q('.pcTag b').style.display=(idx===1||idx===2||idx===4||idx===5)?'none':'';
- action.innerHTML=(idx===1||idx===2||idx===4||idx===5)?t('Jogar agora|Play now|Jugar ahora|今すぐプレイ|지금 플레이')+' <span aria-hidden="true">▶</span>':t('Em breve|Coming soon|Próximamente|近日公開|출시 예정')
- action.disabled=idx!==1&&idx!==2&&idx!==4&&idx!==5
- action.onclick=(idx===1||idx===2||idx===4||idx===5)?()=>window.open(idx===2?'https://pixel-studiosbr.github.io/artmillie/':idx===5?'https://pixel-studiosbr.github.io/hiperdrive/':idx===4?'https://pixel-studiosbr.github.io/aylapuzzleadventure/':'https://pixel-studiosbr.github.io/liliprincess/','_blank','noopener,noreferrer'):null
+ q('.pcTag b').style.display=(idx===1||idx===2||idx===4||idx===5||idx===6)?'none':'';
+ action.innerHTML=(idx===1||idx===2||idx===4||idx===5||idx===6)?t('Jogar agora|Play now|Jugar ahora|今すぐプレイ|지금 플레이')+' <span aria-hidden="true">▶</span>':t('Em breve|Coming soon|Próximamente|近日公開|출시 예정')
+ action.disabled=idx!==1&&idx!==2&&idx!==4&&idx!==5&&idx!==6
+ action.onclick=(idx===1||idx===2||idx===4||idx===5||idx===6)?()=>window.open(idx===6?'https://pixel-studiosbr.github.io/pixelallstarsparty/':idx===2?'https://pixel-studiosbr.github.io/artmillie/':idx===5?'https://pixel-studiosbr.github.io/hiperdrive/':idx===4?'https://pixel-studiosbr.github.io/aylapuzzleadventure/':'https://pixel-studiosbr.github.io/liliprincess/','_blank','noopener,noreferrer'):null
  q('.pcCount').textContent='0'+(active+1)+' / 0'+lineup.length
  cards.forEach((el,i)=>el.setAttribute('aria-pressed',i===active))
  q('#pcViewer img').src=covers[idx];q('#pcViewer img').alt=name
