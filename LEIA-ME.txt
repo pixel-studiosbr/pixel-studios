@@ -1,0 +1,24 @@
+PIXEL STUDIOS — SITE OTIMIZADO
+
+PUBLICAÇÃO NO GITHUB PAGES
+Extraia o ZIP. Envie index.html, a pasta assets e a pasta pixel-console para a raiz do repositório do site (mesmo lugar do index antigo). Preserve outros arquivos do repositório. Não envie a pasta externa do ZIP como uma subpasta. Não precisa alterar Firebase nem jogos.
+
+ATUALIZAR O PIXEL CONSOLE
+1. Coloque a capa vertical em pixel-console/capas/ e o banner horizontal em pixel-console/banners/. Use nomes sem espaços e extensão real (.webp, .png ou .jpg).
+2. Abra pixel-console/catalogo.js. Cada objeto é um jogo. Copie um objeto existente e acrescente ao final, antes do ]; (separe objetos por vírgula).
+3. Dê um id único (ex.: meu-jogo) e coverId novo (10, 11, 12...). Nunca altere coverId dos jogos existentes, pois o Pixel ID usa esses números.
+4. Preencha nome, capa, banner, genero, descricao e cor. Os caminhos começam com ./pixel-console/. Traduções separadas por | na ordem PT, EN, ES, JP, KR (se não traduzir, use apenas português).
+5. Para anunciar: estado: "em-breve" e link: "". Para liberar: estado: "disponivel" e link HTTPS do jogo.
+6. posicaoX e posicaoY ajustam o enquadramento do banner em porcentagem.
+7. Salve e envie apenas catalogo.js e as imagens novas/alteradas. Para evitar cache de imagem substituída, prefira outro nome de arquivo ou acrescente ?v=2 ao caminho no catálogo.
+
+ORGANIZAÇÃO
+index.html: estrutura, visual, idiomas e SDK Pixel ID original.
+assets/site/: artes diversas do site.
+assets/personagens/: retratos e personagens.
+assets/comics/: tirinhas e origens por personagem.
+pixel-console/catalogo.js: catálogo editável.
+pixel-console/capas/ e banners/: imagens nomeadas por jogo.
+
+Não é necessário publicar conquistas para cadastrar uma capa. Novos catálogos de conquistas continuam seguindo as regras do Pixel ID e o SDK dos jogos.
+O navegador carrega as imagens externas conforme a página e a área visível; banners dos jogos são solicitados na seleção. Algumas imagens são compartilhadas entre páginas e reaproveitadas em cache.
