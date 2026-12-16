@@ -1286,7 +1286,7 @@ function edit(){
 }
 let catalog=Object.create(null)
 const rarityNames={common:'Comum|Common|Común|コモン|일반',uncommon:'Incomum|Uncommon|Poco común|アンコモン|고급',rare:'Rara|Rare|Rara|レア|희귀',very_rare:'Muito rara|Very rare|Muy rara|ベリーレア|매우 희귀',ultra_rare:'Ultrarrara|Ultra rare|Ultrarrara|超レア|초희귀',legendary:'Lendária|Legendary|Legendaria|伝説|전설'}
-function coverOf(e){return typeof e.cover==='string'&&e.cover.startsWith('https://')?esc(e.cover):Number.isInteger(e.cover)&&covers[e.cover]||assets[2]}
+function coverOf(e,gameId){if(gameId==='cinderbanner'){const game=pixelConsoleCatalog.find(item=>item.id===gameId);if(game&&game.capa)return esc(game.capa)}return typeof e.cover==='string'&&e.cover.startsWith('https://')?esc(e.cover):Number.isInteger(e.cover)&&covers[e.cover]||assets[2]}
 
 function dashboard(){
  filterIndex=0
@@ -1335,7 +1335,7 @@ async function gallery(){
 function showGames(){
  D.querySelectorAll('[data-filter]').forEach((b,i)=>b.setAttribute('aria-pressed',i===filterIndex))
  const list=shelf.filter(x=>!filterIndex||(filterIndex===1?x.earned.length>0&&x.percent<100:x.percent===100))
- $('.pidGames').innerHTML=list.map(({game:g,earned,percent,total,entry})=>'<button data-game="'+esc(g)+'"><img loading="lazy" decoding="async" alt="" src="'+coverOf(entry)+'"><span>'+esc(t(entry.name))+'<progress max="100" value="'+percent+'"></progress><small>'+earned.length+' / '+total+'　·　'+percent+'% '+(percent===100?'✦':'')+'</small></span></button>').join('')||'<p>'+t('Nenhuma coleção neste filtro.|No matching sets.|Sin colecciones.|該当なし|해당 컬렉션 없음')+'</p>'
+ $('.pidGames').innerHTML=list.map(({game:g,earned,percent,total,entry})=>'<button data-game="'+esc(g)+'"><img loading="lazy" decoding="async" alt="" src="'+coverOf(entry,g)+'"><span>'+esc(t(entry.name))+'<progress max="100" value="'+percent+'"></progress><small>'+earned.length+' / '+total+'　·　'+percent+'% '+(percent===100?'✦':'')+'</small></span></button>').join('')||'<p>'+t('Nenhuma coleção neste filtro.|No matching sets.|Sin colecciones.|該当なし|해당 컬렉션 없음')+'</p>'
 }
 async function detail(game){
  const ticket=++view
