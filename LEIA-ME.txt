@@ -1,12 +1,8 @@
-PIXEL ENGINE | ATUALIZAÇÃO DO SITE
+PIXEL CONSOLE — CINDERBANNER
 
-1. Extraia este ZIP.
-2. Substitua index.html na raiz do repositório do site.
-3. Copie a pasta assets/engine para dentro da pasta assets existente, sem apagar outras pastas.
-4. Faça commit e aguarde o deploy do GitHub Pages.
-5. Abra o site e clique em Pixel Engine.
-
-Este pacote é incremental: requer os arquivos existentes do site, incluindo pixel-console/catalogo.js.
-Não substitui nem altera Firebase, catálogo ou outras páginas.
-As imagens foram extraídas da versão anterior Pixel-Engine-Studio.html.
-A Pixel Engine é apresentada como tecnologia interna, sem link de download fictício.
+Extraia o ZIP na raiz do repositório do site Pixel Studios. Substitua index.html e mescle assets/ sem apagar arquivos existentes.
+Mantenha pixel-console/catalogo.js e todos os arquivos atuais.
+Cinderbanner entra como RPG tático, Disponível, com botão Jogar agora. O banner não tem logo e reserva a esquerda para os textos do site.
+A atualização anterior da Pixel Engine está incluída.
+Link configurado: https://pixel-studiosbr.github.io/ciderbanner/
+Atenção: seuusuario parece ser um endereço de exemplo. Confirme o endereço público real antes de divulgar.
