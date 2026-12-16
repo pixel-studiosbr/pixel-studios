@@ -144,17 +144,17 @@ window.PIXEL_CONSOLE_CATALOGO = [
     "posicaoY": 50
   },
   {
-    "id": "cinderbanner",
-    "coverId": 10,
-    "nome": "Cinderbanner",
-    "estado": "disponivel",
-    "link": "https://pixel-studiosbr.github.io/ciderbanner/",
-    "capa": "./assets/pixel-console/cinderbanner-capa.webp",
-    "banner": "./assets/pixel-console/cinderbanner-banner.png",
-    "genero": "RPG tático (TRPG)|Tactical RPG (TRPG)|RPG táctico (TRPG)|タクティカルRPG (TRPG)|전략 RPG (TRPG)",
-    "descricao": "Comande um grupo de heróis em batalhas táticas por turnos. Explore um mundo de fantasia, planeje seus movimentos e enfrente desafios em mapas estratégicos.|Lead a party of heroes in turn-based tactical battles. Explore a fantasy world, plan your moves and face challenges across strategic maps.|Dirige un grupo de héroes en batallas tácticas por turnos. Explora un mundo de fantasía, planifica tus movimientos y supera desafíos en mapas estratégicos.|英雄たちを率いてターン制の戦術バトルに挑もう。ファンタジーの世界を探索し、行動を計画して戦略マップの試練を乗り越えよう。|영웅들을 이끌고 턴제 전술 전투에 도전하세요. 판타지 세계를 탐험하고 움직임을 계획하며 전략 맵의 도전을 극복하세요.",
-    "cor": "#142743",
-    "posicaoX": 75,
+    "id": "pixel-sports",
+    "coverId": 11,
+    "nome": "Pixel Sports",
+    "estado": "em-breve",
+    "link": "",
+    "capa": "./pixel-console/capas/pixel-sports.webp",
+    "banner": "./pixel-console/banners/pixel-sports.webp",
+    "genero": "Esportes|Sports|Deportes|スポーツ|스포츠",
+    "descricao": "Entre em campo com a turma da Pixel.|Get in the game with the Pixel crew.|Entra en juego con la pandilla de Pixel.|ピクセルの仲間とスポーツを楽しもう。|픽셀 친구들과 스포츠를 즐겨 보세요.",
+    "cor": "#182b50",
+    "posicaoX": 58,
     "posicaoY": 50
   }
 ];
