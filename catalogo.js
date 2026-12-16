@@ -49,8 +49,8 @@ window.PIXEL_CONSOLE_CATALOGO = [
     "id": "star-swarm",
     "coverId": 3,
     "nome": "Star Swarm",
-    "estado": "em-breve",
-    "link": "",
+    "estado": "disponivel",
+    "link": "https://pixel-studiosbr.github.io/starswarn/",
     "capa": "./pixel-console/capas/star-swarm.webp",
     "banner": "./pixel-console/banners/star-swarm.webp",
     "genero": "Arcade|Arcade|Arcade|アーケード|아케이드",
@@ -141,6 +141,20 @@ window.PIXEL_CONSOLE_CATALOGO = [
     "descricao": "Enfrente as ruas com quatro heróis em uma aventura de ação inspirada nos clássicos de 16 bits.|Take on the streets with four heroes in an action adventure inspired by 16-bit classics.|Enfréntate a las calles con cuatro héroes en una aventura de acción inspirada en los clásicos de 16 bits.|4人のヒーローと共に、16ビットの名作に着想を得たストリートアクションに挑もう。|네 명의 영웅과 함께 16비트 고전에서 영감을 받은 거리 액션에 도전하세요.",
     "cor": "#251437",
     "posicaoX": 100,
+    "posicaoY": 50
+  },
+  {
+    "id": "pixel-sports",
+    "coverId": 11,
+    "nome": "Pixel Sports",
+    "estado": "em-breve",
+    "link": "",
+    "capa": "./pixel-console/capas/pixel-sports.webp",
+    "banner": "./pixel-console/banners/pixel-sports.webp",
+    "genero": "Esportes|Sports|Deportes|スポーツ|스포츠",
+    "descricao": "Entre em campo com a turma da Pixel.|Get in the game with the Pixel crew.|Entra en juego con la pandilla de Pixel.|ピクセルの仲間とスポーツを楽しもう。|픽셀 친구들과 스포츠를 즐겨 보세요.",
+    "cor": "#182b50",
+    "posicaoX": 58,
     "posicaoY": 50
   }
 ];
