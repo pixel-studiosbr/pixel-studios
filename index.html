@@ -1286,7 +1286,12 @@ function edit(){
 }
 let catalog=Object.create(null)
 const rarityNames={common:'Comum|Common|Común|コモン|일반',uncommon:'Incomum|Uncommon|Poco común|アンコモン|고급',rare:'Rara|Rare|Rara|レア|희귀',very_rare:'Muito rara|Very rare|Muy rara|ベリーレア|매우 희귀',ultra_rare:'Ultrarrara|Ultra rare|Ultrarrara|超レア|초희귀',legendary:'Lendária|Legendary|Legendaria|伝説|전설'}
-function coverOf(e,gameId){if(gameId==='cinderbanner'){const game=pixelConsoleCatalog.find(item=>item.id===gameId);if(game&&game.capa)return esc(game.capa)}return typeof e.cover==='string'&&e.cover.startsWith('https://')?esc(e.cover):Number.isInteger(e.cover)&&covers[e.cover]||assets[2]}
+function coverOf(e,gameId){
+ const normalizeCoverKey=value=>String(value??'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const isCinderbanner=value=>/cin?derbanner/.test(normalizeCoverKey(value));
+ if(isCinderbanner(gameId)||isCinderbanner(e.name))return './assets/pixel-console/cinderbanner-capa.webp?v=cover-20261216-2';
+ return typeof e.cover==='string'&&e.cover.startsWith('https://')?esc(e.cover):Number.isInteger(e.cover)&&covers[e.cover]||assets[2]
+}
 
 function dashboard(){
  filterIndex=0
