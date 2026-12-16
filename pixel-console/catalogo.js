@@ -106,7 +106,7 @@ window.PIXEL_CONSOLE_CATALOGO = [
     "coverId": 7,
     "nome": "Ayla’s Adventure — DEMO",
     "estado": "disponivel",
-    "link": "https://pixel-studiosbr.github.io/ayla-demo/",
+    "link": "https://pixel-studiosbr.github.io/aylademo/",
     "capa": "./pixel-console/capas/ayla-demo.webp",
     "banner": "./pixel-console/banners/ayla-demo.webp",
     "genero": "Plataforma e aventura|Platform adventure|Aventura de plataformas|アクションアドベンチャー|플랫폼 어드벤처",
