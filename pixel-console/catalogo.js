@@ -142,5 +142,19 @@ window.PIXEL_CONSOLE_CATALOGO = [
     "cor": "#251437",
     "posicaoX": 100,
     "posicaoY": 50
+  },
+  {
+    "id": "pixel-sports",
+    "coverId": 10,
+    "nome": "Pixel Sports",
+    "estado": "em-breve",
+    "link": "",
+    "capa": "./pixel-console/capas/pixel-sports.webp",
+    "banner": "./pixel-console/banners/pixel-sports.webp",
+    "genero": "Esportes|Sports|Deportes|スポーツ|스포츠",
+    "descricao": "A turma da Pixel entra em campo! Encontre seus personagens favoritos em uma nova aventura esportiva.|The Pixel crew takes the field! Meet your favorite characters in a new sports adventure.|¡La pandilla de Pixel salta al campo! Encuentra a tus personajes favoritos en una nueva aventura deportiva.|ピクセルの仲間たちがフィールドへ！お気に入りのキャラクターと新しいスポーツの冒険を楽しもう。|픽셀 친구들이 경기장에 등장합니다! 좋아하는 캐릭터들과 새로운 스포츠 모험을 만나 보세요.",
+    "cor": "#211078",
+    "posicaoX": 100,
+    "posicaoY": 50
   }
 ];
