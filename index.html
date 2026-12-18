@@ -218,6 +218,9 @@ body.pc nav a[href="#pixel-console"]{border-color:#7223ec;color:#6924cf}
 .pcBrand i{transform:skewX(-32deg);background:linear-gradient(90deg,#9c57fe 25%,transparent 25% 37%,#ff5998 37% 62%,transparent 62% 75%,#ffb42b 75%);width:39px;height:21px}
 .pcTag{display:flex;align-items:center;gap:14px;color:#f0eaff;font:bold 13px Arial;letter-spacing:.6px;margin:34px 0 12px}
 .pcTag b{color:#1d102a;background:var(--sun);font:bold 12px Arial;text-transform:uppercase;padding:6px 10px;border-radius:6px}
+.pcTag:has(b.pcEarly){flex-wrap:wrap;gap:9px 14px}
+.pcTag b.pcEarly{background:#ffcb43;color:#241500;font:900 14px/1.2 Arial;letter-spacing:.8px;padding:10px 15px;border:1px solid #ffe796;box-shadow:0 3px 18px #ffcb4340;border-radius:7px}
+.pcShelf .pcEarlyCard{display:table;margin-top:8px;padding:5px 7px;background:#ffcb43;color:#241500;border-radius:4px;font:800 11px/1.25 Arial;text-transform:uppercase;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 #book .pcHero h2{font:normal clamp(38px,4.3vw,70px)/1.02 pul,Arial;color:white;letter-spacing:-.025em;text-shadow:0 4px 0 #16002877;margin:0;max-width:56%}
 .pcHero p{font:18px/1.44 Arial;color:#f1eafc;max-width:min(43%,475px);margin:16px 0 22px;min-height:2.88em}
 .pcHero button{display:flex;align-items:center;gap:22px;font:bold 15px Arial;padding:14px 21px;background:white;color:#321357;border-radius:12px}
@@ -536,7 +539,7 @@ const covers=[];
 const pixelConsoleCatalog=window.PIXEL_CONSOLE_CATALOGO.map(game=>game.id==='no-mercy-demo'?{...game,estado:'disponivel',link:'https://pixel-studiosbr.github.io/no-mercy-demo/'}:game.id==='road-striker-demo'?{...game,estado:'disponivel',link:'https://pixel-studiosbr.github.io/road-striker-demo/'}:game.id==='ayla-demo'?{...game,estado:'disponivel',link:'https://pixel-studiosbr.github.io/ayla-demo/'}:game);
 // Cinderbanner — adição ao catálogo, mantendo os demais jogos e os links existentes.
 {
- const cinderbanner = {"id":"cinderbanner","nome":"Cinderbanner","genero":"RPG tático (TRPG)|Tactical RPG (TRPG)|RPG táctico (TRPG)|タクティカルRPG (TRPG)|전략 RPG (TRPG)","descricao":"Comande um grupo de heróis em batalhas táticas por turnos. Explore um mundo de fantasia, planeje seus movimentos e enfrente desafios em mapas estratégicos.|Lead a party of heroes in turn-based tactical battles. Explore a fantasy world, plan your moves and face challenges across strategic maps.|Dirige un grupo de héroes en batallas tácticas por turnos. Explora un mundo de fantasía, planifica tus movimientos y supera desafíos en mapas estratégicos.|英雄たちを率いてターン制の戦術バトルに挑もう。ファンタジーの世界を探索し、行動を計画して戦略マップの試練を乗り越えよう。|영웅들을 이끌고 턴제 전술 전투에 도전하세요. 판타지 세계를 탐험하고 움직임을 계획하며 전략 맵의 도전을 극복하세요.","cor":"#142743","capa":"./assets/pixel-console/cinderbanner-capa.webp","banner":"./assets/pixel-console/cinderbanner-banner.png","posicaoX":75,"posicaoY":50,"estado":"disponivel","link":"https://pixel-studiosbr.github.io/ciderbanner/"};
+ const cinderbanner = {"id":"cinderbanner","nome":"Cinderbanner","genero":"RPG tático (TRPG)|Tactical RPG (TRPG)|RPG táctico (TRPG)|タクティカルRPG (TRPG)|전략 RPG (TRPG)","descricao":"Acesso antecipado: este jogo está em desenvolvimento e poderá receber melhorias, novos conteúdos e correções. Comande um grupo de heróis em batalhas táticas por turnos. Explore um mundo de fantasia, planeje seus movimentos e enfrente desafios em mapas estratégicos.|Early Access: this game is in development and may receive improvements, new content and fixes. Lead a party of heroes in turn-based tactical battles. Explore a fantasy world, plan your moves and face challenges across strategic maps.|Acceso anticipado: este juego está en desarrollo y podrá recibir mejoras, nuevo contenido y correcciones. Dirige un grupo de héroes en batallas tácticas por turnos. Explora un mundo de fantasía, planifica tus movimientos y supera desafíos en mapas estratégicos.|早期アクセス：本作は開発中であり、今後も改善、新コンテンツの追加、不具合の修正が行われる場合があります。 英雄たちを率いてターン制の戦術バトルに挑もう。ファンタジーの世界を探索し、行動を計画して戦略マップの試練を乗り越えよう。|앞서 해보기: 이 게임은 개발 중이며 개선 사항, 새로운 콘텐츠 및 오류 수정이 추가될 수 있습니다. 영웅들을 이끌고 턴제 전술 전투에 도전하세요. 판타지 세계를 탐험하고 움직임을 계획하며 전략 맵의 도전을 극복하세요.","cor":"#142743","capa":"./assets/pixel-console/cinderbanner-capa.webp","banner":"./assets/pixel-console/cinderbanner-banner.png","posicaoX":75,"posicaoY":50,"estado":"disponivel","link":"https://pixel-studiosbr.github.io/ciderbanner/"};
  const current = pixelConsoleCatalog.findIndex(game=>game.id==='cinderbanner');
  if(current<0){
   const used = new Set(pixelConsoleCatalog.map(game=>String(game.coverId)));
@@ -544,7 +547,7 @@ const pixelConsoleCatalog=window.PIXEL_CONSOLE_CATALOGO.map(game=>game.id==='no-
   pixelConsoleCatalog.push({...cinderbanner,coverId});
  }else{
   const previous=pixelConsoleCatalog[current];
-  pixelConsoleCatalog[current]={...cinderbanner,...previous,capa:cinderbanner.capa,banner:cinderbanner.banner,posicaoX:cinderbanner.posicaoX,posicaoY:cinderbanner.posicaoY,estado:cinderbanner.estado,link:cinderbanner.link};
+  pixelConsoleCatalog[current]={...cinderbanner,...previous,descricao:cinderbanner.descricao,capa:cinderbanner.capa,banner:cinderbanner.banner,posicaoX:cinderbanner.posicaoX,posicaoY:cinderbanner.posicaoY,estado:cinderbanner.estado,link:cinderbanner.link};
  }
 }
 for(const game of pixelConsoleCatalog)covers[game.coverId]=game.capa;
@@ -637,6 +640,7 @@ home.hidden=true;book.hidden=false;document.body.classList.remove('reading','pe'
 if(modal.open)modal.close()
 document.title='Pixel Console • Pixel Studios'
 const lineup=pixelConsoleCatalog;
+const earlyAccessLabel=t('Acesso antecipado|Early Access|Acceso anticipado|早期アクセス|앞서 해보기');
 const q=s=>book.querySelector(s)
 const playReady=PIXEL_CONSOLE_PLAY_URL.startsWith('https://play.google.com/store/apps/details?') && !!new URL(PIXEL_CONSOLE_PLAY_URL).searchParams.get('id')
 const playBody=`<svg aria-hidden="true" width="28" height="31" viewBox="0 0 28 30"><path fill="#49b8ff" d="M1 2L15 15 1 28Z"/><path fill="#54de8b" d="M2 1L20 10 15 15Z"/><path fill="#fa527c" d="M2 29L20 20 15 15Z"/><path fill="#ffd75c" d="M15 15L20 10 28 15 20 20Z"/></svg><span><small>${playReady?t('Ver na|View on|Ver en|アプリを見る|앱 보기'):t('Em breve na|Coming soon to|Próximamente en|近日公開|출시 예정')}</small>Google Play</span>`
@@ -646,7 +650,7 @@ book.innerHTML=`<div class="pcStore"><div class="pcSpot"><div class="pcArt"></di
 <h2 aria-live="polite"></h2><p></p>
 <div class="pcApps"><button disabled>${t('Em breve|Coming soon|Próximamente|近日公開|출시 예정')}</button>${playReady?'<a class="playLink" target="_blank" rel="noopener noreferrer">'+playBody+'</a>':'<button class="playLink" disabled>'+playBody+'</button>'}</div></div></div>
 <div class="wrap"><div class="pcHead"><h2>${t('Jogos de lançamento|Launch lineup|Juegos de lanzamiento|発売タイトル|출시 타이틀')}</h2><div class="pcCtrl"><span class="pcCount"></span><button aria-label="${t('Anterior|Previous|Anterior|前へ|이전')}">‹</button><button aria-label="${t('Próximo|Next|Siguiente|次へ|다음')}">›</button></div></div>
-<div class="pcShelf">${lineup.map(game=>'<button><img loading="lazy" decoding="async" alt="" src="'+game.capa+'"><strong>'+game.nome+'</strong><small>'+t(game.genero)+'</small></button>').join('')}</div></div>
+<div class="pcShelf">${lineup.map(game=>'<button><img loading="lazy" decoding="async" alt="" src="'+game.capa+'"><strong>'+game.nome+'</strong><small>'+t(game.genero)+'</small>'+(game.id==='cinderbanner'?'<span class="pcEarlyCard">'+earlyAccessLabel+'</span>':'')+'</button>').join('')}</div></div>
 <dialog id="pcViewer"><img loading="lazy" decoding="async" alt=""><button class="pcClose" aria-label="${t('Fechar|Close|Cerrar|閉じる|닫기')}">×</button></dialog></div>${$('main footer').outerHTML}`
 if(playReady)q('.playLink').href=PIXEL_CONSOLE_PLAY_URL
 const cards=[...book.querySelectorAll('.pcShelf button')],viewer=q('#pcViewer')
@@ -662,7 +666,11 @@ function choose(n,scroll=false){
  q('.pcHero p').textContent=t(d)
  q('.pcTag span').textContent=t(g)
  const action=q('.pcApps button')
- q('.pcTag b').style.display=playable?'none':'';
+ const earlyAccess=game.id==='cinderbanner';
+ const statusBadge=q('.pcTag b');
+ statusBadge.textContent=earlyAccess?earlyAccessLabel:t('Em breve|Coming soon|Próximamente|近日公開|출시 예정');
+ statusBadge.classList.toggle('pcEarly',earlyAccess);
+ statusBadge.style.display=playable&&!earlyAccess?'none':'';
  action.innerHTML=playable?t('Jogar agora|Play now|Jugar ahora|今すぐプレイ|지금 플레이')+' <span aria-hidden="true">▶</span>':t('Em breve|Coming soon|Próximamente|近日公開|출시 예정')
  action.disabled=!playable
  action.onclick=playable?()=>window.open(game.link,'_blank','noopener,noreferrer'):null
