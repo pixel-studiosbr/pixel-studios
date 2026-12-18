@@ -480,6 +480,9 @@ html.pixel-lazy #games .card .cover:not([data-art-ready]):before,html.pixel-lazy
 #home .hero[data-slide="-1"] .pcHomeStores{position:absolute;top:calc(100% - 16px);left:0;display:flex;align-items:center;gap:7px;white-space:nowrap;z-index:3}
 #home .pcHomeStores>b{font:normal 14px/1 pul,Arial;color:white}
 #home .pcHomeStore{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 8px;border:1px solid #ffffff65;border-radius:8px;background:#170e2fe6;color:white;font:600 12px/1.15 Arial,sans-serif;cursor:not-allowed;white-space:nowrap}
+#home a.pcHomeStore{cursor:pointer;text-decoration:none}
+#home a.pcHomeStore:hover{background:#392461;border-color:#ffffffb3}
+#home a.pcHomeStore:focus-visible{outline:2px solid #ffda55;outline-offset:3px}
 #home .pcHomeStore svg{width:16px;height:16px;flex:none;stroke:none}
 #home .pcHomeStore i{display:grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#ffda55;color:#301341;font:bold 10px/1 Arial;font-style:normal;flex:none}
 @media(min-width:761px) and (max-width:1250px){#home .hero[data-slide="-1"] .pcHomeStores{top:calc(100% - 21px);gap:5px}#home .pcHomeStores>b{font-size:12px}#home .pcHomeStore{font-size:11px;padding:6px 5px;gap:4px}}
@@ -927,10 +930,10 @@ const art=[
 '<div class="team">'+img('Canto-full')+img('Ginga-full')+img('Asa-full')+'</div>']
 const intro=['Pixel Studios','Estúdio brasileiro|Brazilian studio|Estudio brasileño|ブラジルのスタジオ|브라질 스튜디오','Criamos jogos e quadrinhos com personagens brasileiros e a energia dos clássicos de 16 bits.|We create games and comics with Brazilian characters and the energy of 16-bit classics.|Creamos videojuegos y cómics con personajes brasileños y la energía de los clásicos de 16 bits.|ブラジル生まれのキャラクターと16ビット時代の名作の躍動感を、ゲームとコミックでお届けします。|브라질에서 태어난 캐릭터와 16비트 명작의 활기를 게임과 만화에 담습니다.']
 
-// Selos do Pixel Console apenas no primeiro slide, sem links por enquanto.
+// Selos do Pixel Console no primeiro slide: Microsoft Store disponível.
 const pcHomeIcons={play:'<svg aria-hidden="true" viewBox="0 0 28 30"><path fill="#49b8ff" d="M1 2L15 15 1 28Z"/><path fill="#54de8b" d="M2 1L20 10 15 15Z"/><path fill="#fa527c" d="M2 29L20 20 15 15Z"/><path fill="#ffd75c" d="M15 15L20 10 28 15 20 20Z"/></svg>',ms:'<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#f25022" d="M1 1h10v10H1z"/><path fill="#7fba00" d="M13 1h10v10H13z"/><path fill="#00a4ef" d="M1 13h10v10H1z"/><path fill="#ffb900" d="M13 13h10v10H13z"/></svg>'}
 const pcHomeStatus=t('Em manutenção|Under maintenance|En mantenimiento|メンテナンス中|점검 중');
-const pcHomeStores='<div class="pcHomeStores"><b>Pixel Console</b>'+[['play','Google Play'],['ms','Microsoft Store']].map(([key,name])=>'<button type="button" class="pcHomeStore" disabled title="'+pcHomeStatus+'" aria-label="Pixel Console · '+name+' · '+pcHomeStatus+'">'+pcHomeIcons[key]+'<span>'+name+'</span><i aria-hidden="true">Ⅱ</i></button>').join('')+'</div>';
+const pcHomeStores='<div class="pcHomeStores"><b>Pixel Console</b>'+[['play','Google Play'],['ms','Microsoft Store']].map(([key,name])=>key==='ms'?'<a class="pcHomeStore" href="https://apps.microsoft.com/detail/9plrdwql5d5c?hl=pt-BR&amp;gl=BR" target="_blank" rel="noopener noreferrer" aria-label="Pixel Console · Microsoft Store">'+pcHomeIcons[key]+'<span>'+name+'</span></a>':'<button type="button" class="pcHomeStore" disabled title="'+pcHomeStatus+'" aria-label="Pixel Console · '+name+' · '+pcHomeStatus+'">'+pcHomeIcons[key]+'<span>'+name+'</span><i aria-hidden="true">Ⅱ</i></button>').join('')+'</div>';
 function show(measure=false){
 if(!measure && slide!==-1 && innerWidth<=760 && !home.hidden){
  const current=slide
