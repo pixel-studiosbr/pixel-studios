@@ -540,6 +540,21 @@ const catalog=[{"slug": "aylas-adventure", "lines": ["O mapa que perdeu as ilhas
 const extraPics={"Rubi-Coracao": "./assets/personagens/rubi-coracao.webp", "Falcao-Chave": "./assets/personagens/falcao-chave.webp", "3-Arcade-Kael": "./assets/personagens/3-arcade-kael.webp", "2-Retrato-Zandra": "./assets/personagens/2-retrato-zandra.webp", "2-Retrato-Liora": "./assets/personagens/2-retrato-liora.webp", "Archie-Corpo": "./assets/personagens/archie-corpo.webp", "Millie-Corpo": "./assets/personagens/millie-corpo.webp"}
 const covers=[];
 const pixelConsoleCatalog=window.PIXEL_CONSOLE_CATALOGO.map(game=>game.id==='no-mercy-demo'?{...game,estado:'disponivel',link:'https://pixel-studiosbr.github.io/no-mercy-demo/'}:game.id==='road-striker-demo'?{...game,estado:'disponivel',link:'https://pixel-studiosbr.github.io/road-striker-demo/'}:game.id==='ayla-demo'?{...game,estado:'disponivel',link:'https://pixel-studiosbr.github.io/ayla-demo/'}:game);
+// Pixel Sports — acesso antecipado e novo endereço, preservando os dados do catálogo.
+{
+ const index=pixelConsoleCatalog.findIndex(game=>game.id==='pixel-sports');
+ if(index>=0){
+  const game=pixelConsoleCatalog[index]={...pixelConsoleCatalog[index]};
+  const notice='Acesso antecipado: este jogo está em desenvolvimento e poderá receber melhorias, novos conteúdos e correções.|Early Access: this game is in development and may receive improvements, new content and fixes.|Acceso anticipado: este juego está en desarrollo y podrá recibir mejoras, nuevo contenido y correcciones.|早期アクセス：本作は開発中であり、今後も改善、新コンテンツの追加、不具合の修正が行われる場合があります。|앞서 해보기: 이 게임은 개발 중이며 개선 사항, 새로운 콘텐츠 및 오류 수정이 추가될 수 있습니다.'.split('|');
+  const descriptions=String(game.descricao||'').split('|');
+  game.descricao=notice.map((message,i)=>{
+   const description=descriptions[i]||descriptions[0]||'';
+   return description.startsWith(message)?description:[message,description].filter(Boolean).join(' ');
+  }).join('|');
+  game.estado='disponivel';
+  game.link='https://pixelsports-7lj.pages.dev/';
+ }
+}
 // Cinderbanner — adição ao catálogo, mantendo os demais jogos e os links existentes.
 {
  const cinderbanner = {"id":"cinderbanner","nome":"Cinderbanner","genero":"RPG tático (TRPG)|Tactical RPG (TRPG)|RPG táctico (TRPG)|タクティカルRPG (TRPG)|전략 RPG (TRPG)","descricao":"Acesso antecipado: este jogo está em desenvolvimento e poderá receber melhorias, novos conteúdos e correções. Comande um grupo de heróis em batalhas táticas por turnos. Explore um mundo de fantasia, planeje seus movimentos e enfrente desafios em mapas estratégicos.|Early Access: this game is in development and may receive improvements, new content and fixes. Lead a party of heroes in turn-based tactical battles. Explore a fantasy world, plan your moves and face challenges across strategic maps.|Acceso anticipado: este juego está en desarrollo y podrá recibir mejoras, nuevo contenido y correcciones. Dirige un grupo de héroes en batallas tácticas por turnos. Explora un mundo de fantasía, planifica tus movimientos y supera desafíos en mapas estratégicos.|早期アクセス：本作は開発中であり、今後も改善、新コンテンツの追加、不具合の修正が行われる場合があります。 英雄たちを率いてターン制の戦術バトルに挑もう。ファンタジーの世界を探索し、行動を計画して戦略マップの試練を乗り越えよう。|앞서 해보기: 이 게임은 개발 중이며 개선 사항, 새로운 콘텐츠 및 오류 수정이 추가될 수 있습니다. 영웅들을 이끌고 턴제 전술 전투에 도전하세요. 판타지 세계를 탐험하고 움직임을 계획하며 전략 맵의 도전을 극복하세요.","cor":"#142743","capa":"./assets/pixel-console/cinderbanner-capa.webp","banner":"./assets/pixel-console/cinderbanner-banner.png","posicaoX":75,"posicaoY":50,"estado":"disponivel","link":"https://pixel-studiosbr.github.io/ciderbanner/"};
@@ -643,6 +658,7 @@ home.hidden=true;book.hidden=false;document.body.classList.remove('reading','pe'
 if(modal.open)modal.close()
 document.title='Pixel Console • Pixel Studios'
 const lineup=pixelConsoleCatalog;
+const isEarlyAccess=game=>['cinderbanner','pixel-sports'].includes(game.id);
 const earlyAccessLabel=t('Acesso antecipado|Early Access|Acceso anticipado|早期アクセス|앞서 해보기');
 const q=s=>book.querySelector(s)
 const playReady=PIXEL_CONSOLE_PLAY_URL.startsWith('https://play.google.com/store/apps/details?') && !!new URL(PIXEL_CONSOLE_PLAY_URL).searchParams.get('id')
@@ -653,7 +669,7 @@ book.innerHTML=`<div class="pcStore"><div class="pcSpot"><div class="pcArt"></di
 <h2 aria-live="polite"></h2><p></p>
 <div class="pcApps"><button disabled>${t('Em breve|Coming soon|Próximamente|近日公開|출시 예정')}</button>${playReady?'<a class="playLink" target="_blank" rel="noopener noreferrer">'+playBody+'</a>':'<button class="playLink" disabled>'+playBody+'</button>'}</div></div></div>
 <div class="wrap"><div class="pcHead"><h2>${t('Jogos de lançamento|Launch lineup|Juegos de lanzamiento|発売タイトル|출시 타이틀')}</h2><div class="pcCtrl"><span class="pcCount"></span><button aria-label="${t('Anterior|Previous|Anterior|前へ|이전')}">‹</button><button aria-label="${t('Próximo|Next|Siguiente|次へ|다음')}">›</button></div></div>
-<div class="pcShelf">${lineup.map(game=>'<button><img loading="lazy" decoding="async" alt="" src="'+game.capa+'"><strong>'+game.nome+'</strong><small>'+t(game.genero)+'</small>'+(game.id==='cinderbanner'?'<span class="pcEarlyCard">'+earlyAccessLabel+'</span>':'')+'</button>').join('')}</div></div>
+<div class="pcShelf">${lineup.map(game=>'<button><img loading="lazy" decoding="async" alt="" src="'+game.capa+'"><strong>'+game.nome+'</strong><small>'+t(game.genero)+'</small>'+(isEarlyAccess(game)?'<span class="pcEarlyCard">'+earlyAccessLabel+'</span>':'')+'</button>').join('')}</div></div>
 <dialog id="pcViewer"><img loading="lazy" decoding="async" alt=""><button class="pcClose" aria-label="${t('Fechar|Close|Cerrar|閉じる|닫기')}">×</button></dialog></div>${$('main footer').outerHTML}`
 if(playReady)q('.playLink').href=PIXEL_CONSOLE_PLAY_URL
 const cards=[...book.querySelectorAll('.pcShelf button')],viewer=q('#pcViewer')
@@ -669,7 +685,7 @@ function choose(n,scroll=false){
  q('.pcHero p').textContent=t(d)
  q('.pcTag span').textContent=t(g)
  const action=q('.pcApps button')
- const earlyAccess=game.id==='cinderbanner';
+ const earlyAccess=isEarlyAccess(game);
  const statusBadge=q('.pcTag b');
  statusBadge.textContent=earlyAccess?earlyAccessLabel:t('Em breve|Coming soon|Próximamente|近日公開|출시 예정');
  statusBadge.classList.toggle('pcEarly',earlyAccess);
