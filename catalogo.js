@@ -65,7 +65,7 @@ window.PIXEL_CONSOLE_CATALOGO = [
     "nome": "Aria’s Melody: Liora Chronicles",
     "estado": "em-breve",
     "link": "",
-    "capa": "./pixel-console/capas/liora.webp",
+    "capa": "./pixel-console/capas/liora.webp?v=20261228",
     "banner": "./pixel-console/banners/liora.webp",
     "genero": "Ação e aventura|Action-adventure|Acción y aventura|アクションアドベンチャー|액션 어드벤처",
     "descricao": "Acompanhe Liora em uma jornada entre castelos, cachoeiras e magia no universo de Aria’s Melody.|Follow Liora through castles, waterfalls and magic in the world of Aria’s Melody.|Acompaña a Liora entre castillos, cascadas y magia en el mundo de Aria’s Melody.|リアラと一緒に魔法と滝と城の世界を冒険しよう。|리오라와 함께 성과 폭포, 마법으로 가득한 세계를 모험하세요.",
